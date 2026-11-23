@@ -41,7 +41,7 @@ export const topicCollections: TopicCollection[] = [
 	},
 	{
 		slug: 'others',
-		title: 'Personal stories',
+		title: 'Other topics',
 		description: 'Reflections, observations, and lessons along the way.',
 		groups: [
 			{ slug: 'ba-zi', title: 'Ba Zi' },

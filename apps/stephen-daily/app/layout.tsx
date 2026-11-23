@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Playfair_Display, Yeseva_One } from 'next/font/google'
+import { Grape_Nuts, Playfair_Display, Yeseva_One } from 'next/font/google'
 import localFont from 'next/font/local'
 import AppProvider from '@/components/providers'
 import './globals.css'
@@ -24,6 +24,13 @@ const playfair = Playfair_Display({
 	display: 'swap',
 })
 
+const grapeNuts = Grape_Nuts({
+	variable: '--font-grape-nuts',
+	weight: '400',
+	subsets: ['latin', 'vietnamese'],
+	display: 'swap',
+})
+
 export const metadata: Metadata = {
 	title: 'Stephen Daily',
 	description: 'Stephen Daily',
@@ -37,7 +44,7 @@ export default function RootLayout({
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body
-				className={`${geistSans.variable} ${geistMono.variable} ${yeseva.variable} ${playfair.variable} text-fluid`}
+				className={`${geistSans.variable} ${geistMono.variable} ${yeseva.variable} ${playfair.variable} ${grapeNuts.variable} text-fluid`}
 				suppressHydrationWarning
 			>
 				<AppProvider>{children}</AppProvider>

@@ -9,7 +9,7 @@ export function OthersCollectionPageView({ topic }: { topic: TopicCollection }) 
 			<TopicPageHeader
 				title={topic.title}
 				description={topic.description}
-				image={{ src: '/assets/images/hero/jim-rohn.png', alt: 'Jim Rohn' }}
+				image={{ src: '/assets/images/hero/characters/jim-rohn.png', alt: 'Jim Rohn' }}
 				actions={
 					<Link href="/topics" className="text-sm text-brand-text">
 						All topics →

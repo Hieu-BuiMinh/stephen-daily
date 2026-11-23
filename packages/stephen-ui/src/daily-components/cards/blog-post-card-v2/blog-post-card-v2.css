@@ -1,0 +1,32 @@
+@layer components {
+	[data-slot='blog-post-card-v2'] {
+		/* --note-rule: var(--color-red-200); */
+		--note-rule: var(--color-brand);
+
+		/* @variant dark {
+			--note-rule: var(--color-red-400);
+		} */
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 0 auto 0 8px;
+			width: 3px;
+			background-color: var(--note-rule);
+			pointer-events: none;
+		}
+	}
+
+	[data-slot='blog-post-card-v2-content'] > footer {
+		position: relative;
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 0 -4px auto;
+			height: 3px;
+			background-color: var(--note-rule);
+			pointer-events: none;
+		}
+	}
+}

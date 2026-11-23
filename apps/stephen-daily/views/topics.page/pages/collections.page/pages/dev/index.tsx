@@ -31,7 +31,7 @@ export function DevCollectionPageView({ topic }: { topic: TopicCollection }) {
 			<TopicPageHeader
 				title={topic.title}
 				description={topic.description}
-				image={{ src: '/assets/images/hero/steve-jobs.png', alt: 'Steve Jobs' }}
+				image={{ src: '/assets/images/hero/characters/steve-jobs.png', alt: 'Steve Jobs' }}
 				subTexts={steveJobsSubTexts}
 				actions={
 					<Link href="/topics" className="text-sm text-brand-text">

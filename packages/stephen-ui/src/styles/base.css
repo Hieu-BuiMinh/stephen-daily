@@ -3,6 +3,7 @@
 @import '../daily-components/grids/grids.css';
 @import '../daily-components/image/image.css';
 @import '../daily-components/cards/blog-post-card/blog-post-card.css';
+@import '../daily-components/cards/blog-post-card-v2/blog-post-card-v2.css';
 @import '../daily-components/mdx/custom-components/code-block/style.css';
 @import '../i-ching-components/i-ching.style.css';
 
@@ -172,6 +173,26 @@
 
 @utility font-playfair {
 	font-family: var(--font-playfair), Georgia, serif;
+}
+
+@utility font-grape-nuts {
+	font-family: var(--font-grape-nuts), cursive;
+}
+
+@utility graph-paper {
+	--graph-paper-line: color-mix(in oklab, var(--foreground) 5%, transparent);
+	--graph-paper-major-line: color-mix(in oklab, var(--foreground) 3%, transparent);
+
+	background-image:
+		linear-gradient(to right, var(--graph-paper-line) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--graph-paper-line) 1px, transparent 1px),
+		linear-gradient(to right, var(--graph-paper-major-line) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--graph-paper-major-line) 1px, transparent 1px);
+	background-size:
+		18px 18px,
+		18px 18px,
+		72px 72px,
+		72px 72px;
 }
 
 @utility recessed-panel {

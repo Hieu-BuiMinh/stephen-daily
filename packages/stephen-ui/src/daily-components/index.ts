@@ -5,6 +5,8 @@ export { DailySkeleton, type DailySkeletonProps } from './skeleton'
 export { DailyBaseImage, type DailyBaseImageProps } from './image'
 export { DailyTapeContainer, type DailyTapeContainerProps, type DailyTapeOptions } from './overlays/tape-container'
 export { DailyNoiseOverlay, type DailyNoiseOverlayProps } from './overlays/noise-overlay'
+export { DailyGrungeFrameContainer, type DailyGrungeFrameContainerProps } from './overlays/grunge-frame-container'
+export { DailyKraftPaperContainer, type DailyKraftPaperContainerProps } from './overlays/kraft-paper-container'
 export {
 	DailyModal,
 	DailyModalTrigger,
@@ -18,6 +20,7 @@ export {
 	type DailyModalContentProps,
 } from './modal'
 export { BlogPostCard, type BlogPostCardProps } from './cards/blog-post-card'
+export { BlogPostCardV2, type BlogPostCardV2Props } from './cards/blog-post-card-v2'
 export { BlogPostCardHeader, type BlogPostCardHeaderProps } from './cards/blog-post-card/header'
 export { SectionHeaderPrimary, SectionHeaderSecondary, type HeaderContentProps } from './wordings/header'
 export { CopyButton, type CopyButtonProps } from './button/copy-button'

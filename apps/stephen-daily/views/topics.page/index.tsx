@@ -11,7 +11,7 @@ export function TopicsPageView() {
 			<TopicPageHeader
 				title="Topics"
 				description={topicsDescription}
-				image={{ alt: 'Jim Rohn', src: '/assets/images/hero/jim-rohn.png' }}
+				image={{ alt: 'Jim Rohn', src: '/assets/images/hero/characters/jim-rohn.png' }}
 				subTexts={[
 					{
 						value: (

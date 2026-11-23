@@ -44,7 +44,7 @@ export function BuddhismPageView({ topic, group }: TypePageViewProps) {
 			<TopicPageHeader
 				title={group.title}
 				description="Notes on bringing Buddhist practice into everyday life."
-				image={{ src: '/assets/images/hero/buddha.png', alt: 'Buddha' }}
+				image={{ src: '/assets/images/hero/characters/buddha.png', alt: 'Buddha' }}
 				subTexts={buddhismSubTexts}
 				actions={
 					<Link href="/topics" className="text-sm text-brand-text">

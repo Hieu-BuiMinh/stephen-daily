@@ -11,7 +11,7 @@ export function IChingPageView({ topic, group }: TypePageViewProps) {
 			<TopicPageHeader
 				title={group.title}
 				description={topic.description}
-				image={{ src: '/assets/images/hero/jim-rohn.png', alt: 'Jim Rohn' }}
+				image={{ src: '/assets/images/hero/characters/i-ching.png', alt: 'I Ching', className: 'object-cover' }}
 				actions={
 					<Link href="/topics" className="text-sm text-brand-text">
 						All topics →

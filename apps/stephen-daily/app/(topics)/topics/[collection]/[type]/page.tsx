@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { topicCollections } from '@/views/topics.page/data'
 import { TypePageView } from '@/views/topics.page/pages/type.page'
+import { LifeHabitsPageView } from '@/views/topics.page/pages/collections.page/pages/books/pages/life-habits'
 import { BaZiPageView } from '@/views/topics.page/pages/collections.page/pages/others/pages/ba-zi'
 import { IChingPageView } from '@/views/topics.page/pages/collections.page/pages/others/pages/i-ching'
 import { BuddhismPageView } from '@/views/topics.page/pages/collections.page/pages/others/pages/buddhism'
@@ -34,6 +35,10 @@ export default async function TypePage({ params }: Props) {
 	const group = topic?.groups.find((group) => group.slug === type)
 
 	if (!topic || !group) notFound()
+
+	if (collection === 'books' && type === 'life-habits') {
+		return <LifeHabitsPageView topic={topic} group={group} />
+	}
 
 	if (collection === 'others') {
 		switch (type) {

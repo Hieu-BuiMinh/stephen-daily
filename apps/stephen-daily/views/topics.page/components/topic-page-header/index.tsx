@@ -1,10 +1,10 @@
-﻿import { DailyBaseImage } from '@repo/stephen-ui/daily-components'
+import { DailyBaseImage, DailyGrungeFrameContainer } from '@repo/stephen-ui/daily-components'
 import type { ReactNode } from 'react'
 
 type TopicPageHeaderProps = {
 	title: string
 	description: string
-	image?: { src?: string; alt?: string } | null
+	image?: { src?: string; alt?: string; className?: string } | null
 	subTexts?: readonly { label?: string; value: ReactNode }[]
 	actions?: ReactNode
 }
@@ -34,17 +34,17 @@ export function TopicPageHeader({ title, description, image = {}, subTexts = [],
 				)}
 			</div>
 			{image && (
-				<div className="relative aspect-3/2 min-w-0 overflow-hidden">
+				<DailyGrungeFrameContainer className="aspect-4/3 w-full">
 					<DailyBaseImage
-						src={image.src ?? '/assets/images/hero/jim-rohn.png'}
+						src={image.src ?? '/assets/images/hero/characters/jim-rohn.png'}
 						alt={image.alt ?? ''}
 						fill
 						unoptimized
 						sizes="(min-width: 640px) 50vw, 100vw"
-						className="object-contain"
+						className={`object-contain ${image.className ?? ''}`}
 						preview
 					/>
-				</div>
+				</DailyGrungeFrameContainer>
 			)}
 		</div>
 	)
