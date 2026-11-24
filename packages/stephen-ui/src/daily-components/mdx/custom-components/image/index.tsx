@@ -27,7 +27,6 @@ export function MdxImage({
 				style={{ width, aspectRatio: width / height }}
 			>
 				<DailyBaseImage
-					unoptimized
 					preview
 					{...props}
 					alt={alt}

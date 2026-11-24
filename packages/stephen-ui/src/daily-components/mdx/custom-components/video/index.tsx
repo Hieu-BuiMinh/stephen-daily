@@ -89,7 +89,7 @@ export function MdxVideo({
 				aria-describedby={undefined}
 				showCloseButton={false}
 				overlayClassName="bg-black/65 backdrop-blur-sm"
-				className="w-fit max-w-[calc(100%-2rem)] overflow-hidden rounded-xl border-white/30 bg-black p-0 shadow-2xl sm:max-w-[calc(100%-2rem)]"
+				className="w-fit max-w-[calc(100%-2rem)] overflow-hidden rounded-none border-white/30 bg-black p-0 shadow-2xl sm:max-w-[calc(100%-2rem)]"
 			>
 				<DailyModalTitle className="sr-only">{description || 'Video player'}</DailyModalTitle>
 				{allowSharing && (

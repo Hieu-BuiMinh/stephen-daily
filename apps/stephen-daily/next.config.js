@@ -10,6 +10,7 @@ let contentWatcher
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+	images: { maximumResponseBody: 70_000_000 },
 	transpilePackages: ['@repo/stephen-ui', '@repo/stephen-utils', '@repo/stephen-lib', 'stephen-contents'],
 }
 
