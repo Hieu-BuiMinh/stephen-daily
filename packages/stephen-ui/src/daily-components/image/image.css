@@ -9,7 +9,7 @@
 			filter: brightness(1.03) contrast(1.18) saturate(1.4) sepia(0.12) hue-rotate(-5deg);
 		}
 
-		&::after {
+		&:not([data-hide-grain])::after {
 			content: '';
 			position: absolute;
 			inset: 0;

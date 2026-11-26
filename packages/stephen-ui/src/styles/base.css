@@ -72,11 +72,11 @@
 	--primary: #262626;
 	--primary-hover: #363636;
 	--primary-foreground: #ffffff;
-	--brand: #a8bfa3;
-	--brand-text: #526b4d;
-	--brand-soft: #e3ebdd;
-	--brand-hover: #40563c;
-	--brand-foreground: #243021;
+	--brand: #6b7a40;
+	--brand-text: #52612e;
+	--brand-soft: #e7ebdc;
+	--brand-hover: #435125;
+	--brand-foreground: #fffdf5;
 	--button-surface: #ffffff;
 	--button-surface-hover: #fafaf9;
 	--button-text: #44403c;
@@ -115,9 +115,9 @@
 }
 
 .dark {
-	--brand-text: #a8bfa3;
-	--brand-hover: #c1d2bb;
-	--brand-soft: #293326;
+	--brand-text: #a8b879;
+	--brand-hover: #c4cf9e;
+	--brand-soft: #2b3222;
 	--button-surface: #252522;
 	--button-surface-hover: #2a2a27;
 	--button-text: #e7e5e4;

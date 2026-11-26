@@ -1,0 +1,206 @@
+.screen {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	color-scheme: light;
+	--curtain-duration: 1000ms;
+	--front-curtain-duration: calc(var(--curtain-duration) + 250ms);
+	--upper-curtain-travel: calc(50dvh + 84px);
+	--lower-curtain-travel: 100dvh;
+	overflow: hidden;
+	transition: visibility 0s linear calc(var(--front-curtain-duration) + var(--curtain-duration));
+}
+
+.screen[data-ready='true'] {
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.panel {
+	position: absolute;
+	inset: 0;
+	--tear-unit: clamp(0.52px, 0.115vmin, 1.15px);
+	filter: drop-shadow(0 4px 4px rgb(24 19 14 / 30%));
+}
+
+.paper {
+	position: absolute;
+	/* Give the displaced paper room to cover the outside edges of the viewport. */
+	inset: -5px;
+	filter: url('#preloader-paper-fibers');
+}
+
+.paper::before {
+	position: absolute;
+	inset: 0;
+	background: #fffdf5;
+	clip-path: var(--paper-shape);
+	content: '';
+}
+
+.topBottom .paper::before {
+	background:
+		linear-gradient(rgb(255 253 245 / 78%), rgb(255 253 245 / 78%)),
+		url('/assets/images/textures/noise/web/100.webp') 0 0 / 240px auto repeat #fffdf5;
+}
+
+.surface {
+	position: absolute;
+	inset: 0;
+	clip-path: var(--paper-surface);
+	isolation: isolate;
+	overflow: hidden;
+	background: #f4f3eb url('/assets/images/bg/global.svg') repeat;
+}
+
+.surface::before {
+	position: absolute;
+	inset: 5px auto auto 5px;
+	z-index: -1;
+	width: 100vw;
+	height: 100dvh;
+	background: url('/assets/images/textures/kraft-paper/27.webp') center / cover no-repeat;
+	opacity: 0.3;
+	content: '';
+}
+
+.topBottom .surface::before,
+.vintageBase::before {
+	content: none;
+}
+
+.surface.landmarkBase {
+	background: var(--brand);
+}
+
+.surface.vintageBase {
+	background: #b96e47;
+}
+
+.landmarkSky {
+	position: absolute;
+	inset: 0 0 calc(50% - 72px);
+	z-index: -2;
+}
+
+.sceneImage {
+	opacity: 0;
+	transition: opacity 180ms ease-out;
+}
+
+[data-scene-ready='true'] .sceneImage {
+	opacity: 1;
+}
+
+.landmarkCutout {
+	position: absolute;
+	filter: grayscale(1) url('#preloader-landmark-sticker');
+	left: 50%;
+	bottom: 0;
+	width: max(100%, 94dvh);
+	max-width: none;
+	/* Keep the waterfront at the bottom and leave room for the tower on wide screens. */
+	height: min(max(75vw, 70.5dvh), 120dvh);
+	transform: translateX(-50%);
+}
+
+.leftRight > div {
+	transition: transform var(--curtain-duration) ease-in-out var(--front-curtain-duration);
+}
+
+.leftRight,
+.topBottom {
+	isolation: isolate;
+}
+
+.leftRight > :first-child {
+	z-index: 1;
+	filter: drop-shadow(8px 0 5px rgb(24 19 14 / 42%));
+}
+
+.topBottom > :first-child {
+	z-index: 1;
+	filter: drop-shadow(0 8px 5px rgb(24 19 14 / 42%));
+	--front-direction: -1;
+	--front-destination: calc(-1 * var(--upper-curtain-travel));
+}
+
+.lowerPanel {
+	--front-direction: 1;
+	--front-destination: var(--lower-curtain-travel);
+}
+
+/* Counter-move the artwork throughout the same opening sequence. */
+.landmarkSky,
+.topBottom > :first-child .surface > span {
+	--front-direction: 1;
+	--front-destination: var(--upper-curtain-travel);
+}
+
+.landmarkBase > span {
+	--front-direction: -1;
+	--front-destination: calc(-1 * var(--lower-curtain-travel));
+}
+
+.screen[data-ready='true'] .leftRight > :first-child {
+	transform: translateX(calc(-50% - 84px));
+}
+
+.screen[data-ready='true'] .leftRight > :last-child {
+	transform: translateX(calc(50% + 84px));
+}
+
+.screen[data-ready='true'] .topBottom > :first-child,
+.screen[data-ready='true'] .lowerPanel,
+.screen[data-ready='true'] .landmarkSky,
+.screen[data-ready='true'] .topBottom .surface > span {
+	animation: openFrontCurtains var(--front-curtain-duration) ease-out forwards;
+}
+
+@keyframes openFrontCurtains {
+	0% {
+		transform: translateY(0);
+	}
+
+	25% {
+		transform: translateY(calc(36px * var(--front-direction)));
+		animation-timing-function: ease-in-out;
+	}
+
+	39% {
+		transform: translateY(calc(31.5px * var(--front-direction)));
+		animation-timing-function: ease-in-out;
+	}
+
+	100% {
+		transform: translateY(var(--front-destination));
+	}
+}
+
+.content {
+	display: contents;
+}
+
+@media (scripting: enabled) {
+	.screen[data-ready='false'] + .content {
+		visibility: hidden;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.screen,
+	.sceneImage,
+	.landmarkSky,
+	.topBottom .surface > span,
+	.leftRight > div,
+	.topBottom > div {
+		transition: none;
+		animation: none;
+	}
+}
+
+@media (scripting: none) {
+	.screen {
+		display: none;
+	}
+}

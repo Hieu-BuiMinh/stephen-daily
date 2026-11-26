@@ -18,6 +18,7 @@ import { DailyTapeOverlay, type DailyTapeOptions } from '../overlays/tape-contai
 export type DailyBaseImageProps = ComponentProps<typeof NextImage> & {
 	fallbackSrc?: ComponentProps<typeof NextImage>['src']
 	containerClassName?: string
+	hideGrain?: boolean
 	preview?: boolean
 	previewTitle?: ReactNode
 	modalProps?: Omit<ComponentProps<typeof DailyModalContent>, 'children'>
@@ -31,6 +32,7 @@ function ImageContent({
 	alt,
 	fallbackSrc = '/assets/images/fallback/02.png',
 	containerClassName,
+	hideGrain = false,
 	className,
 	preview = false,
 	previewTitle = alt || 'Image preview',
@@ -93,6 +95,7 @@ function ImageContent({
 				props.fill && 'absolute inset-0 block size-full',
 				containerClassName
 			)}
+			data-hide-grain={hideGrain || undefined}
 		>
 			{preview ? (
 				<DailyModal open={open && canPreview} onOpenChange={setOpen}>

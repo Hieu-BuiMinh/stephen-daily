@@ -7,6 +7,36 @@ Use Node 22.15+ and below 25 for the local CodeGraph CLI.
 
 Use [Overprint by Cedilla Studio](https://www.cedilla.studio/overprint) when editing images.
 Use [Resource Boy's Noise Textures](https://resourceboy.com/textures/noise-textures/) for noise overlays.
+Use [CinematicPhoto — Dark Knight preset](https://cinematicphoto.com/editor/?preset=dark-knight) and
+[phot.dev](https://phot.dev/) for photo editing.
+
+### Chỉnh màu và xuất PNG trong suốt
+
+1. Chỉnh màu bằng [Cinematic Photo — Dark Knight preset](https://cinematicphoto.com/editor/?preset=dark-knight).
+2. Xuất ảnh đã chỉnh màu.
+3. Mở ảnh trong [Photopea](https://www.photopea.com/) để xóa background.
+4. Export ảnh thành PNG trong suốt.
+
+**Cách 1: Xóa background tự động bằng AI**
+
+1. Chọn **File → Open**, mở ảnh đã chỉnh màu.
+2. Chọn layer ảnh trong bảng **Layers**.
+3. Chọn **Select → Remove BG** và đợi xử lý.
+4. Chọn **File → Export As → PNG → Save**.
+
+Nền hiển thị ô vuông caro xám trắng nghĩa là ảnh đã trong suốt.
+
+**Cách 2: Dùng Magic Wand (phím W)**
+
+Phù hợp khi background mà Cinematic Photo thêm vào có màu tương đối đồng nhất.
+Nhấn `W`, chọn **Magic Wand Tool**, rồi thiết lập thông số trên thanh công cụ.
+
+### Image sources for collage
+
+Suggest these sources when looking for classical artwork, painted backgrounds, or vintage PNG elements for a collage or preloader.
+
+- **The Met** has classical paintings and painted skies. Look for works marked Public Domain in [Open Access](https://www.metmuseum.org/hubs/open-access). [The Met](https://www.metmuseum.org/)
+- **Heritage Type Co.** has vintage illustration packs in PNG, including flowers and decorative objects. [Free Vintage Illustrations](https://www.heritagetype.com/pages/free-vintage-illustrations) · [Heritage Type Co.](https://www.heritagetype.com/)
 
 ## Development
 
