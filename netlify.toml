@@ -1,0 +1,6 @@
+[build]
+  command = "pnpm build:stephen-daily"
+  publish = "apps/stephen-daily/.next"
+
+[build.environment]
+  PNPM_FLAGS = "--shamefully-hoist"
