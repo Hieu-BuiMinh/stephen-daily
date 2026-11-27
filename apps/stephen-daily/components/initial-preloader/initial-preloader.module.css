@@ -16,6 +16,28 @@
 	pointer-events: none;
 }
 
+.screen[data-back-curtains-only='true'] .topBottom {
+	display: none;
+}
+
+.progress {
+	--progress-track-background: #fff;
+	--progress-track-shadow:
+		inset 0 1px 2px rgb(0 0 0 / 9%), inset 0 0 0 1px rgb(0 0 0 / 7%), 0 1px 0 rgb(255 255 255 / 95%);
+	--progress-indicator-background: linear-gradient(90deg, color-mix(in oklab, var(--brand) 50%, white), var(--brand));
+	position: absolute;
+	bottom: max(24px, env(safe-area-inset-bottom));
+	left: 50%;
+	z-index: 1;
+	width: min(22.5rem, calc(100% - 2rem));
+	transform: translateX(-50%);
+}
+
+.screen[data-ready='true'] .progress {
+	opacity: 0;
+	transition: opacity 180ms ease-out 280ms;
+}
+
 .panel {
 	position: absolute;
 	inset: 0;
@@ -74,37 +96,152 @@
 }
 
 .surface.vintageBase {
-	background: #b96e47;
+	/* Matching the crop on both panels keeps the sky continuous across the tear. */
+	background:
+		url('/assets/images/vintage/creation-of-adam/renaissance-sky-overlay.webp') right top / cover no-repeat,
+		linear-gradient(rgb(171 122 55 / 11%), rgb(171 122 55 / 11%)),
+		var(--background) url('/assets/images/hero/sceneries/creation-of-adam/creation-of-adam-bg.png') center / cover
+			no-repeat;
 }
 
-.landmarkSky {
+.adamCorner {
+	--paper-shape: var(--corner-tear);
 	position: absolute;
-	inset: 0 0 calc(50% - 72px);
-	z-index: -2;
+	bottom: -5px;
+	left: -5px;
+	z-index: 1;
+	width: 46vw;
+	height: 34dvh;
+	filter: drop-shadow(0 -2px 3px rgb(24 19 14 / 18%));
 }
 
-.sceneImage {
-	opacity: 0;
-	transition: opacity 180ms ease-out;
+.adamCorner > .paper {
+	inset: 0;
 }
 
-[data-scene-ready='true'] .sceneImage {
-	opacity: 1;
+.adamCorner > .paper::before,
+.upperCornerEdge {
+	background: #eee2cc url('/assets/images/textures/noise/web/100.webp') 0 0 / 160px auto;
+	background-blend-mode: multiply;
 }
 
-.landmarkCutout {
+.adamCorner::after {
 	position: absolute;
-	filter: grayscale(1) url('#preloader-landmark-sticker');
-	left: 50%;
-	bottom: 0;
-	width: max(100%, 94dvh);
-	max-width: none;
-	/* Keep the waterfront at the bottom and leave room for the tower on wide screens. */
-	height: min(max(75vw, 70.5dvh), 120dvh);
-	transform: translateX(-50%);
+	inset: 0;
+	clip-path: var(--corner-artwork);
+	background:
+		linear-gradient(145deg, rgb(226 213 191 / 38%), rgb(226 213 191 / 20%)),
+		url('/assets/images/vintage/creation-of-adam/apples.webp') left center / cover no-repeat;
+	filter: grayscale(1);
+	content: '';
+}
+
+.upperCorner {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 54%;
+	height: 36%;
+	clip-path: var(--corner-tear);
+}
+
+.upperCornerArtwork {
+	position: absolute;
+	inset: -5px;
+	z-index: 2;
+	clip-path: var(--paper-surface);
+}
+
+.upperCornerArtwork > .upperCorner {
+	clip-path: var(--corner-artwork);
+	background: url('/assets/images/vintage/creation-of-adam/fallen-angel.webp') left 53% / cover no-repeat;
+	filter: grayscale(1);
+}
+
+.leftRight {
+	--figure-width: min(45vw, 79dvh);
+	--hands-x: 50%;
+	--hands-y: 52.5%;
+}
+
+.leftRight > .panel::after {
+	position: absolute;
+	z-index: 2;
+	width: var(--figure-width);
+	background: center / contain no-repeat;
+	filter: url('#preloader-landmark-sticker');
+	content: '';
+}
+
+.characterGlow {
+	position: absolute;
+	z-index: 2;
+	aspect-ratio: 4 / 3;
+	background: url('/assets/images/vintage/creation-of-adam/god-glow.webp') center / contain no-repeat;
+}
+
+.leftRight > :first-child {
+	--figure-width: min(36vw, 63dvh);
+	--adam-top: calc(var(--hands-y) - var(--figure-width) * 0.18);
+	--adam-left: calc(var(--hands-x) - var(--figure-width) * 0.84 - 6px);
+}
+
+.leftRight > :first-child::after {
+	top: var(--adam-top);
+	left: var(--adam-left);
+	aspect-ratio: 1454 / 1082;
+	background-image: url('/assets/images/hero/sceneries/creation-of-adam/adam-layer.png');
+}
+
+.leftRight > :first-child::before {
+	position: absolute;
+	z-index: 3;
+	top: calc(var(--adam-top) + var(--figure-width) * 0.425);
+	left: calc(var(--adam-left) + var(--figure-width) * 0.368);
+	width: calc(var(--figure-width) * 0.11);
+	aspect-ratio: 1;
+	background: url('/assets/images/vintage/vibrant-vineyard-02/5.webp') center / contain no-repeat;
+	filter: sepia(0.3) saturate(0.68) brightness(0.94) url('#preloader-grape-sticker');
+	rotate: -35deg;
+	content: '';
+}
+
+.leftRight > :last-child > .characterGlow {
+	top: calc(9dvh + min(10vw, 16dvh));
+	right: calc(15vw + min(10vw, 16dvh));
+	width: min(54vw, 87dvh);
+	translate: 50% -42%;
+}
+
+.leftRight > :last-child::after {
+	z-index: 3;
+	top: calc(var(--hands-y) - var(--figure-width) * 0.32 - 2dvh);
+	left: calc(var(--hands-x) + 14px);
+	aspect-ratio: 1280 / 903;
+	background-image: url('/assets/images/hero/sceneries/creation-of-adam/god-layer.png');
+}
+
+@media (max-aspect-ratio: 3/4) {
+	.adamCorner {
+		width: 65vw;
+		height: 24dvh;
+	}
+
+	.leftRight > :last-child > .characterGlow {
+		top: calc(35dvh + min(10vw, 16dvh));
+	}
 }
 
 .leftRight > div {
+	filter: none;
+}
+
+.leftRight > .panel > .paper,
+.leftRight > .panel > .adamCorner,
+.leftRight > .panel > .upperCornerArtwork,
+.leftRight > .panel > .characterGlow,
+.leftRight > :first-child::before,
+.leftRight > .panel::after {
 	transition: transform var(--curtain-duration) ease-in-out var(--front-curtain-duration);
 }
 
@@ -113,9 +250,9 @@
 	isolation: isolate;
 }
 
-.leftRight > :first-child {
+.leftRight > :last-child > .paper {
 	z-index: 1;
-	filter: drop-shadow(8px 0 5px rgb(24 19 14 / 42%));
+	filter: url('#preloader-paper-fibers') drop-shadow(-6px 6px 5px rgb(24 19 14 / 42%));
 }
 
 .topBottom > :first-child {
@@ -130,30 +267,22 @@
 	--front-destination: var(--lower-curtain-travel);
 }
 
-/* Counter-move the artwork throughout the same opening sequence. */
-.landmarkSky,
-.topBottom > :first-child .surface > span {
-	--front-direction: 1;
-	--front-destination: var(--upper-curtain-travel);
+.screen[data-ready='true'] .leftRight > :first-child > .paper,
+.screen[data-ready='true'] .leftRight > :first-child > .adamCorner,
+.screen[data-ready='true'] .leftRight > :first-child::before,
+.screen[data-ready='true'] .leftRight > :first-child::after {
+	transform: translate(-65vw, 65dvh);
 }
 
-.landmarkBase > span {
-	--front-direction: -1;
-	--front-destination: calc(-1 * var(--lower-curtain-travel));
-}
-
-.screen[data-ready='true'] .leftRight > :first-child {
-	transform: translateX(calc(-50% - 84px));
-}
-
-.screen[data-ready='true'] .leftRight > :last-child {
-	transform: translateX(calc(50% + 84px));
+.screen[data-ready='true'] .leftRight > :last-child > .paper,
+.screen[data-ready='true'] .leftRight > :last-child > .upperCornerArtwork,
+.screen[data-ready='true'] .leftRight > :last-child > .characterGlow,
+.screen[data-ready='true'] .leftRight > :last-child::after {
+	transform: translate(65vw, -65dvh);
 }
 
 .screen[data-ready='true'] .topBottom > :first-child,
-.screen[data-ready='true'] .lowerPanel,
-.screen[data-ready='true'] .landmarkSky,
-.screen[data-ready='true'] .topBottom .surface > span {
+.screen[data-ready='true'] .lowerPanel {
 	animation: openFrontCurtains var(--front-curtain-duration) ease-out forwards;
 }
 
@@ -189,10 +318,13 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.screen,
-	.sceneImage,
-	.landmarkSky,
-	.topBottom .surface > span,
-	.leftRight > div,
+	.screen[data-ready='true'] .progress,
+	.leftRight > .panel > .paper,
+	.leftRight > .panel > .adamCorner,
+	.leftRight > .panel > .upperCornerArtwork,
+	.leftRight > .panel > .characterGlow,
+	.leftRight > :first-child::before,
+	.leftRight > .panel::after,
 	.topBottom > div {
 		transition: none;
 		animation: none;

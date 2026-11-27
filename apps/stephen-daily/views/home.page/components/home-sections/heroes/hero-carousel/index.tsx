@@ -1,5 +1,6 @@
 'use client'
 
+import { usePreloaderFinished } from '@/components/initial-preloader'
 import { useEffect, useState } from 'react'
 import HeroSectionV1 from '../01/hero-section-v1'
 import HeroSectionV2 from '../02/hero-section-v2'
@@ -10,19 +11,28 @@ const SLIDE_DURATION = 30_000
 const slides = [HeroSectionV1, HeroSectionV2, HeroSectionV3]
 
 function HeroCarousel() {
+	const introReady = usePreloaderFinished()
 	const [activeSlide, setActiveSlide] = useState(0)
 	const ActiveHero = slides[activeSlide]!
 
 	useEffect(() => {
+		if (!introReady) return
+
 		const timeout = window.setTimeout(() => {
 			setActiveSlide((slide) => (slide + 1) % slides.length)
 		}, SLIDE_DURATION)
 
 		return () => window.clearTimeout(timeout)
-	}, [activeSlide])
+	}, [activeSlide, introReady])
 
 	return (
-		<div className="relative" role="region" aria-roledescription="carousel" aria-label="Stephen Daily highlights">
+		<div
+			className={`relative ${styles.carousel}`}
+			data-intro-ready={introReady}
+			role="region"
+			aria-roledescription="carousel"
+			aria-label="Stephen Daily highlights"
+		>
 			<svg aria-hidden="true" className="absolute size-0">
 				<filter id="hero-subject-outline" colorInterpolationFilters="sRGB">
 					<feMorphology in="SourceAlpha" operator="dilate" radius="5" result="expanded" />

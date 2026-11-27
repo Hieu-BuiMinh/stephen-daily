@@ -1,6 +1,4 @@
-﻿import type { CSSProperties } from 'react'
-// import Image from 'next/image'
-// import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { DailyNoiseOverlay } from '@repo/stephen-ui/daily-components'
 import styles from './initial-preloader.module.css'
 
@@ -79,14 +77,104 @@ const verticalTear: TearPoint[] = [
 	[100, 0],
 ]
 
+const adamCornerTear: TearPoint[] = [
+	[0, 0],
+	[4, 5],
+	[7, 7],
+	[8, 6],
+	[11, 11],
+	[12, 17],
+	[16, 23],
+	[20, 28],
+	[24, 29],
+	[25, 28],
+	[29, 29],
+	[33, 35],
+	[36, 37],
+	[39, 43],
+	[44, 48],
+	[47, 47],
+	[52, 54],
+	[57, 58],
+	[62, 63],
+	[66, 64],
+	[72, 71],
+	[78, 76],
+	[78, 81],
+	[82, 86],
+	[86, 89],
+	[88, 88],
+	[93, 94],
+	[97, 95],
+	[100, 100],
+]
+
+const fallenAngelTear: TearPoint[] = [
+	[100, 0],
+	[98, 3],
+	[95, 7],
+	[92, 13],
+	[89, 20],
+	[85, 24],
+	[81, 30],
+	[78, 33],
+	[75, 39],
+	[73, 45],
+	[69, 50],
+	[66, 55],
+	[63, 60],
+	[61.8, 65],
+	[60.1, 72],
+	[58, 74],
+	[53, 73],
+	[49, 74],
+	[46, 74],
+	[43.1, 77],
+	[42.4, 82],
+	[39.6, 85],
+	[36.9, 89],
+	[33.1, 91],
+	[31.5, 94],
+	[0, 94],
+]
+
+function cornerTearPath(profile: TearPoint[], side: 'top' | 'bottom', inset: number) {
+	const outerEdge = profile.map(([x, y]) => `${x}% ${y}%`)
+	const innerEdge = profile.flatMap(([x, y], index) => {
+		const next = profile[index + 1]
+		if (!next) return [`${x}% calc(${y}% + ${inset}px)`]
+
+		const [nextX, nextY] = next
+		const steps = Math.ceil(Math.hypot(nextX - x, nextY - y) / 1.1)
+		return Array.from({ length: steps }, (_, step) => {
+			const position = step / steps
+			const pointX = x + (nextX - x) * position
+			const pointY = y + (nextY - y) * position
+			const thickness = inset * (1 + 0.3 * Math.sin(pointX * 0.53) + 0.22 * Math.cos(pointX * 1.19))
+			const fiber = 1.1 * Math.sin(index * 11.9 + step * 2.73) + 0.6 * Math.cos(index * 3.1 + step * 1.83)
+			return `${pointX.toFixed(2)}% calc(${pointY.toFixed(2)}% + ${(thickness + fiber).toFixed(2)}px)`
+		})
+	})
+	const corners = (points: string[]) =>
+		side === 'top' ? `0 0, 100% 0, ${points.join(', ')}` : `${points.join(', ')}, 0 100%`
+
+	return {
+		'--corner-tear': `polygon(${corners(outerEdge)})`,
+		'--corner-artwork': `polygon(${corners(innerEdge)})`,
+	}
+}
+
+const adamCorner = cornerTearPath(adamCornerTear, 'bottom', 4.5)
+
 function tearPath(profile: TearPoint[], side: 'top' | 'bottom' | 'left' | 'right', inset: number, fiberVariation = 0) {
 	const vertical = side === 'left' || side === 'right'
 	const points = profile.flatMap(([position, offset], index) => {
 		const next = profile[index + 1]
 		const point = (along: number, across: number) => {
 			const fiberOffset = fiberVariation * (0.65 * Math.sin(along * 0.41) + 0.35 * Math.cos(along * 0.87))
-			const boundary = `calc(50% + ${across.toFixed(2)} * var(--tear-unit) + ${(inset + fiberOffset).toFixed(2)}px)`
 			const positionAlongEdge = `${along.toFixed(2)}%`
+			const center = vertical ? positionAlongEdge : '50%'
+			const boundary = `calc(${center} + ${across.toFixed(2)} * var(--tear-unit) + ${(inset + fiberOffset).toFixed(2)}px)`
 			return vertical ? `${boundary} ${positionAlongEdge}` : `${positionAlongEdge} ${boundary}`
 		}
 		if (!next) return [point(position, offset)]
@@ -120,42 +208,18 @@ const panels = {
 		'--paper-shape': tearPath(horizontalTear, 'bottom', -1),
 		'--paper-surface': tearPath(horizontalTear, 'bottom', 19, -10),
 	},
-	left: { '--paper-shape': tearPath(verticalTear, 'left', 1), '--paper-surface': tearPath(verticalTear, 'left', -4) },
+	left: {
+		'--paper-shape': tearPath(verticalTear, 'left', 1),
+		'--paper-surface': tearPath(verticalTear, 'left', -21, 10),
+	},
 	right: {
+		...cornerTearPath(fallenAngelTear, 'top', -4.5),
 		'--paper-shape': tearPath(verticalTear, 'right', -1),
-		'--paper-surface': tearPath(verticalTear, 'right', 4),
+		'--paper-surface': tearPath(verticalTear, 'right', 19, -10),
 	},
 } satisfies Record<string, Record<string, string>>
 
 export default function PreloaderCurtains() {
-	/* Restore this block and data-scene-ready={sceneReady} when enabling both scene images.
-	const skyRef = useRef<HTMLImageElement>(null)
-	const landmarkRef = useRef<HTMLImageElement>(null)
-	const [sceneReady, setSceneReady] = useState(false)
-
-	useEffect(() => {
-		const sky = skyRef.current
-		const landmark = landmarkRef.current
-		if (!sky || !landmark) return
-
-		// Check cached images as well as images that finish loading after hydration.
-		const showLoadedScene = () => {
-			if (sky.complete && sky.naturalWidth > 0 && landmark.complete && landmark.naturalWidth > 0) {
-				setSceneReady(true)
-			}
-		}
-
-		sky.addEventListener('load', showLoadedScene)
-		landmark.addEventListener('load', showLoadedScene)
-		const frame = requestAnimationFrame(showLoadedScene)
-		return () => {
-			cancelAnimationFrame(frame)
-			sky.removeEventListener('load', showLoadedScene)
-			landmark.removeEventListener('load', showLoadedScene)
-		}
-	}, [])
-
-	*/
 	return (
 		<div aria-hidden="true">
 			<svg className="absolute size-0" focusable="false">
@@ -193,6 +257,12 @@ export default function PreloaderCurtains() {
 							yChannelSelector="G"
 						/>
 					</filter>
+					<filter id="preloader-grape-sticker" colorInterpolationFilters="sRGB">
+						<feMorphology in="SourceAlpha" operator="dilate" radius="3" result="expanded" />
+						<feFlood floodColor="#fffdf5" />
+						<feComposite in2="expanded" operator="in" result="outline" />
+						<feComposite in="SourceGraphic" in2="outline" operator="over" />
+					</filter>
 					<filter id="preloader-landmark-sticker" colorInterpolationFilters="sRGB">
 						<feMorphology in="SourceAlpha" operator="dilate" radius="5" result="expanded" />
 						<feFlood floodColor="#fffdf5" />
@@ -212,19 +282,28 @@ export default function PreloaderCurtains() {
 			</svg>
 			<div className={`${styles.leftRight} absolute inset-0`}>
 				<div className={styles.panel} style={panels.left as CSSProperties}>
+					<div className={styles.adamCorner} style={adamCorner as CSSProperties}>
+						<div className={styles.paper} />
+					</div>
 					<div className={styles.paper}>
 						<DailyNoiseOverlay
 							className={`${styles.surface} ${styles.vintageBase} absolute w-full [&>span]:bg-size-[240px_auto] [&>span]:bg-repeat`}
-							noise={{ overlay: 100, opacity: 0.5, blendMode: 'normal' }}
+							noise={{ overlay: 100, opacity: 0.2, blendMode: 'normal' }}
 						/>
 					</div>
 				</div>
 				<div className={styles.panel} style={panels.right as CSSProperties}>
+					<div className={styles.upperCornerArtwork}>
+						<div className={styles.upperCorner} />
+					</div>
+					<div className={styles.characterGlow} />
 					<div className={styles.paper}>
 						<DailyNoiseOverlay
 							className={`${styles.surface} ${styles.vintageBase} absolute w-full [&>span]:bg-size-[240px_auto] [&>span]:bg-repeat`}
-							noise={{ overlay: 100, opacity: 0.5, blendMode: 'normal' }}
-						/>
+							noise={{ overlay: 100, opacity: 0.2, blendMode: 'normal' }}
+						>
+							<div className={`${styles.upperCorner} ${styles.upperCornerEdge}`} />
+						</DailyNoiseOverlay>
 					</div>
 				</div>
 			</div>
@@ -234,23 +313,10 @@ export default function PreloaderCurtains() {
 						<DailyNoiseOverlay
 							className={`${styles.surface} absolute w-full [&>span]:bg-size-[240px_auto] [&>span]:bg-repeat`}
 							noise={{ overlay: 100, opacity: 0.5, blendMode: 'normal' }}
-						>
-							{/* <div className={styles.landmarkSky}>
-								<Image
-									src="/assets/images/hero/sceneries/landmark-81-bg-preloader.webp"
-									alt=""
-									fill
-									unoptimized
-									loading="eager"
-									fetchPriority="high"
-									className={`${styles.sceneImage} object-cover`}
-									ref={skyRef}
-								/>
-							</div> */}
-						</DailyNoiseOverlay>
+						/>
 					</div>
 					<div className="absolute inset-x-4 top-[24dvh] z-10 mx-auto w-fit max-w-full -translate-y-1/2 text-[#262626]">
-						<p className="font-playfair mb-1 text-[clamp(1rem,2.3vmin,1.75rem)] leading-tight">
+						<p className="font-playfair font-semibold mb-1 text-[clamp(1rem,2.3vmin,1.75rem)] leading-tight">
 							A personal journal
 						</p>
 						<p className="font-yeseva text-center text-[clamp(2.65rem,12vmin,8.75rem)] leading-[0.88] font-medium tracking-[-0.065em] whitespace-nowrap italic">
@@ -266,9 +332,9 @@ export default function PreloaderCurtains() {
 								</span>
 							</span>
 						</p>
-						<p className="font-playfair mt-2 text-right text-[clamp(0.9375rem,2.2vmin,1.625rem)] leading-snug">
+						<p className="font-playfair font-semibold mt-2 text-right text-[clamp(0.9375rem,2.2vmin,1.625rem)] leading-snug">
 							Notes on{' '}
-							<em className="font-[family-name:var(--font-grape-nuts)] text-[1.45em] leading-none text-[#a05639] not-italic">
+							<em className="font-(family-name:--font-grape-nuts) font-extralight text-[1.45em] leading-none text-[#a05639] not-italic">
 								design
 							</em>
 							, code, and everyday life.
@@ -283,19 +349,6 @@ export default function PreloaderCurtains() {
 						/>
 					</div>
 				</div>
-				{/* <div className={`${styles.lowerPanel} pointer-events-none absolute inset-0 z-20`}>
-					<Image
-						src="/assets/images/hero/sceneries/landmark-81-preloader.webp"
-						alt=""
-						width={1448}
-						height={1086}
-						unoptimized
-						loading="eager"
-						fetchPriority="high"
-						className={`${styles.landmarkCutout} ${styles.sceneImage}`}
-						ref={landmarkRef}
-					/>
-				</div> */}
 			</div>
 		</div>
 	)

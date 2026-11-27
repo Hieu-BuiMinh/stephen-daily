@@ -11,7 +11,19 @@ function HeroSectionV1() {
 			<NewsGrid.Section className={`col-start-1 col-end-13 ${layout.frame} ${styles.hero}`}>
 				<div className={styles.poster}>
 					<header className={styles.heading} data-hero-layer="text">
-						<h1 className={styles.title}>Stephen Daily</h1>
+						<h1 className={`${styles.title} ${styles.preloaderTitle}`}>
+							Stephen{' '}
+							<span className="text-brand/25 relative inline-block">
+								Daily
+								<span
+									aria-hidden="true"
+									className="text-brand pointer-events-none absolute inset-0 mix-blend-multiply"
+									style={{ filter: 'url("#preloader-title-ink")' }}
+								>
+									Daily
+								</span>
+							</span>
+						</h1>
 					</header>
 					<div className={styles.description}>
 						<p>

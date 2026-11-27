@@ -32,6 +32,12 @@
 	letter-spacing: -0.06em;
 }
 
+.title.preloaderTitle {
+	@apply text-(--hero-ink) italic;
+	line-height: 0.88;
+	letter-spacing: -0.065em;
+}
+
 .description {
 	@apply absolute inset-x-0 z-2 hidden justify-between px-2 text-muted-foreground sm:grid;
 	top: 32%;

@@ -31,6 +31,7 @@ export { NewsGrid, type NewsGridProps, type NewsGridSectionProps } from './grids
 export { GridSeparator, type GridSeparatorProps } from './grids/grid-separator'
 export { GridRow, type GridRowProps } from './grids/grid-row'
 export { GridRowStriped, type GridRowStripedProps } from './grids/grid-row-striped'
+export { DailyProgressBar, type DailyProgressBarProps } from './progress/progress-bar'
 export {
 	DailyNavigation,
 	DailyNavItem,
