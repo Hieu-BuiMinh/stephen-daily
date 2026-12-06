@@ -31,7 +31,7 @@ export function PostDetail({ entry }: { entry: TopicPost }) {
 					)}
 					<div
 						data-mdx-body
-						className="prose prose-sm prose-stone min-w-0 max-w-none prose-headings:scroll-mt-[calc(var(--navbar-height)+2rem)] prose-headings:font-playfair prose-a:text-brand-text prose-table:block prose-table:overflow-x-auto dark:prose-invert"
+						className="prose prose-sm prose-stone min-w-0 max-w-none prose-headings:scroll-mt-[calc(var(--navbar-height)+2rem)] prose-headings:font-serif prose-a:text-brand-text prose-table:block prose-table:overflow-x-auto dark:prose-invert"
 					>
 						<MDXContent code={entry.post.body} components={{ MdxButton: Button }} />
 					</div>

@@ -14,7 +14,7 @@ function NavLeftSection({ editionDate }: { editionDate: string }) {
 					<StephenLogo className="size-7" variant="neutral" />
 				</Link>
 				<div className="hidden md:block space-y-1 text-[10px] leading-snug tracking-wide text-foreground sm:text-xs">
-					<span className="font-playfair font-bold text-base">Stephen Good News</span>
+					<span className="font-serif font-bold text-base">Stephen Good News</span>
 					<p className="mt-2">Edition {APP_CONFIG.version}</p>
 					<p>
 						<time dateTime={today.format('YYYY-MM-DD')}>{formatDate(today, 'dddd, MMMM D, YYYY')}</time>

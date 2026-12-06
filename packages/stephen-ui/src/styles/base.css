@@ -167,16 +167,13 @@
 	}
 }
 
+@utility font-heathergreen {
+	font-family: var(--font-heathergreen, var(--font-serif)), var(--font-serif);
+	letter-spacing: 0.015em;
+}
+
 @utility font-yeseva {
 	font-family: var(--font-yeseva), Georgia, serif;
-}
-
-@utility font-playfair {
-	font-family: var(--font-playfair), Georgia, serif;
-}
-
-@utility font-grape-nuts {
-	font-family: var(--font-grape-nuts), cursive;
 }
 
 @utility graph-paper {

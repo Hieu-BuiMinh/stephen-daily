@@ -5,7 +5,7 @@ export const computedFields = <T extends { slug: string }>(data: T) => {
 		...data,
 		updatedAt: new Date().toISOString(),
 		author: {
-			avatar: '/assets/images/hero/characters/jim-rohn.png',
+			avatar: '/assets/images/avt/edited/me_16.png',
 			name: 'Stephen Ming',
 			github: 'https://github.com/Hieu-BuiMinh',
 		},

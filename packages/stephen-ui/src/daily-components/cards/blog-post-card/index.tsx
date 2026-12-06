@@ -72,7 +72,7 @@ export function BlogPostCard({
 						subtitle={subtitle}
 						author={author}
 						className="mb-3 min-w-0"
-						titleClassName={cn('truncate font-sans', orientation === 'horizontal' && 'sm:text-3xl')}
+						titleClassName={cn('truncate', orientation === 'horizontal' && 'sm:text-3xl')}
 						subtitleClassName={cn(
 							'line-clamp-3 max-w-none text-justify text-muted-foreground',
 							orientation === 'horizontal' && 'sm:line-clamp-10'
