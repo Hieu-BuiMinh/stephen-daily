@@ -29,8 +29,8 @@ Later scenes use framed paintings, still lifes, aged paper, and camera movement 
 [Reference clip](../../public/assets/videos/Download.mp4)
 
 For a similar shot, keep the foreground cutouts and painted background on separate layers. Align the focal point across variants before cutting between them.
-The [vintage image folder](../../public/assets/images/vintage/) contains numbered WebP assets, and the workspace README links to
-[The Met and Heritage Library](../../../../README.md#image-sources-for-collage) for more artwork.
+The [vintage image folder](../../public/assets/images/vintage/) contains numbered WebP assets, and the app README links to
+[The Met and Heritage Library](../../README.md#image-sources-for-collage) for more artwork.
 
 ### Search keywords
 

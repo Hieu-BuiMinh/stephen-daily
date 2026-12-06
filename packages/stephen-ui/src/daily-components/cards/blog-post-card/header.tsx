@@ -33,7 +33,7 @@ export function BlogPostCardHeader({
 				)}
 				<Heading
 					id={titleId}
-					className={cn('font-playfair text-xl leading-tight font-bold tracking-tight', titleClassName)}
+					className={cn('font-heathergreen text-xl leading-tight font-normal', titleClassName)}
 				>
 					{title}
 				</Heading>

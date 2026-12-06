@@ -56,7 +56,7 @@ export default function AppFooter() {
 				<Link href="/" className={`font-yeseva text-xl ${linkClassName}`}>
 					{APP_CONFIG.site.name}
 				</Link>
-				<p className="font-playfair text-sm text-muted-foreground italic">
+				<p className="font-serif text-sm text-muted-foreground italic">
 					&quot;You become what you think about&quot;
 				</p>
 			</div>
@@ -88,7 +88,7 @@ export default function AppFooter() {
 					<p className="mb-3 font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
 						From the editor
 					</p>
-					<p className="font-playfair text-xl font-semibold">A little code. A little life.</p>
+					<p className="font-serif text-xl font-semibold">A little code. A little life.</p>
 					<p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
 						I’m Stephen, a front-end developer and the person behind this journal. Thanks for stopping by
 						and spending a little of your day here.
@@ -121,7 +121,7 @@ export default function AppFooter() {
 					<p className="mb-2 font-mono text-[9px] tracking-[0.18em] text-muted-foreground uppercase">
 						A note to myself
 					</p>
-					<h2 className="font-playfair text-lg font-semibold">Thank me for choosing to keep going.</h2>
+					<h2 className="font-serif text-lg font-semibold">Thank me for choosing to keep going.</h2>
 					<p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">
 						There is still a lot I don’t know. I’m grateful for what this path has taught me, and I hope to
 						keep learning, stay patient, and take the next small step.

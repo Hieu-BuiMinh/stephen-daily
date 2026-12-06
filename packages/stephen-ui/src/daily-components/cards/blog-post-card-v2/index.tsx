@@ -37,10 +37,7 @@ export function BlogPostCardV2({
 		<article
 			{...props}
 			data-slot="blog-post-card-v2"
-			className={cn(
-				'graph-paper relative flex h-full min-w-0 flex-col font-grape-nuts text-foreground',
-				className
-			)}
+			className={cn('graph-paper relative flex h-full min-w-0 flex-col font-sans text-foreground', className)}
 		>
 			<DailyGrungeFrameContainer className="aspect-4/3 w-full">
 				<DailyBaseImage
@@ -54,7 +51,7 @@ export function BlogPostCardV2({
 				/>
 			</DailyGrungeFrameContainer>
 			<div data-slot="blog-post-card-v2-content" className="flex flex-1 flex-col gap-2 px-1 wrap-anywhere">
-				<h3 className="line-clamp-2 text-2xl px-3 leading-tight">
+				<h3 className="line-clamp-2 px-3 font-heathergreen text-2xl leading-tight font-normal">
 					<Link
 						href={href}
 						className="outline-none after:absolute after:inset-0 after:content-[''] hover:underline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"

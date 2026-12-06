@@ -28,7 +28,7 @@ export function SectionHeaderPrimary({
 				<Heading
 					id={titleId}
 					className={cn(
-						'font-yeseva text-3xl leading-tight tracking-tight text-balance sm:text-5xl',
+						'font-serif text-3xl leading-tight tracking-tight text-balance sm:text-5xl',
 						titleClassName
 					)}
 				>
@@ -37,7 +37,7 @@ export function SectionHeaderPrimary({
 				{subtitle && (
 					<div
 						className={cn(
-							'mx-auto mt-3 max-w-2xl font-playfair text-base leading-relaxed text-muted-foreground italic',
+							'mx-auto mt-3 max-w-2xl font-serif text-base leading-relaxed text-muted-foreground italic',
 							subtitleClassName
 						)}
 					>

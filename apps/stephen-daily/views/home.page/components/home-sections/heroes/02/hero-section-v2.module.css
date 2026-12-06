@@ -66,7 +66,7 @@
 }
 
 .artworkLink {
-	@apply font-playfair font-semibold text-(--hero-ink) underline-offset-4 hover:underline focus-visible:underline;
+	@apply font-serif font-semibold text-(--hero-ink) underline-offset-4 hover:underline focus-visible:underline;
 	font-size: var(--hero-map-link-size);
 }
 

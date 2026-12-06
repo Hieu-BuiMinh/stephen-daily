@@ -60,7 +60,7 @@ export function TopicsPageView() {
 			<ul className="grid divide-y sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3">
 				{topicCollections.map((collection) => (
 					<li key={collection.slug} className="border-border p-6 sm:border-r sm:border-b">
-						<h2 className="font-playfair text-2xl font-bold">
+						<h2 className="font-serif text-2xl font-bold">
 							<Link href={`/topics/${collection.slug}`} className="hover:text-brand-text">
 								{collection.title}
 							</Link>

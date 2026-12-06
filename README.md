@@ -3,41 +3,6 @@
 Frontend monorepo with pnpm 10.13.1, Turborepo, Next.js, React, and TypeScript.
 Use Node 22.15+ and below 25 for the local CodeGraph CLI.
 
-## Image editing
-
-Use [Overprint by Cedilla Studio](https://www.cedilla.studio/overprint) when editing images.
-Use [Resource Boy's Noise Textures](https://resourceboy.com/textures/noise-textures/) for noise overlays.
-Use [CinematicPhoto — Dark Knight preset](https://cinematicphoto.com/editor/?preset=dark-knight) and
-[phot.dev](https://phot.dev/) for photo editing.
-
-### Chỉnh màu và xuất PNG trong suốt
-
-1. Chỉnh màu bằng [Cinematic Photo — Dark Knight preset](https://cinematicphoto.com/editor/?preset=dark-knight).
-2. Xuất ảnh đã chỉnh màu.
-3. Mở ảnh trong [Photopea](https://www.photopea.com/) để xóa background.
-4. Export ảnh thành PNG trong suốt.
-
-**Cách 1: Xóa background tự động bằng AI**
-
-1. Chọn **File → Open**, mở ảnh đã chỉnh màu.
-2. Chọn layer ảnh trong bảng **Layers**.
-3. Chọn **Select → Remove BG** và đợi xử lý.
-4. Chọn **File → Export As → PNG → Save**.
-
-Nền hiển thị ô vuông caro xám trắng nghĩa là ảnh đã trong suốt.
-
-**Cách 2: Dùng Magic Wand (phím W)**
-
-Phù hợp khi background mà Cinematic Photo thêm vào có màu tương đối đồng nhất.
-Nhấn `W`, chọn **Magic Wand Tool**, rồi thiết lập thông số trên thanh công cụ.
-
-### Image sources for collage
-
-Suggest these sources when looking for classical artwork, painted backgrounds, or vintage PNG elements for a collage or preloader.
-
-- **The Met** has classical paintings and painted skies. Look for works marked Public Domain in [Open Access](https://www.metmuseum.org/hubs/open-access). [The Met](https://www.metmuseum.org/)
-- **Heritage Type Co.** has vintage illustration packs in PNG, including flowers and decorative objects. [Free Vintage Illustrations](https://www.heritagetype.com/pages/free-vintage-illustrations) · [Heritage Type Co.](https://www.heritagetype.com/)
-
 ## Development
 
 ```sh
@@ -98,12 +63,6 @@ Start Stephen Daily with automatic content generation and MDX watching:
 pnpm dev:stephen-daily
 ```
 
-Open [http://localhost:3000/topics](http://localhost:3000/topics) to browse published posts.
-To show the example post, set `published: true` in
-`packages/stephen-contents/articles/dev/posts/mdx-example.mdx`, then open
-[http://localhost:3000/topics/dev/post/mdx-example](http://localhost:3000/topics/dev/post/mdx-example).
-When not watching, run the content build again after editing MDX.
-
 Watch content independently without starting the app:
 
 ```sh
@@ -119,17 +78,27 @@ pnpm --filter stephen-contents check-types
 See [Stephen Contents](packages/stephen-contents/README.md) for collections and frontmatter,
 and [content pages](apps/stephen-daily/README.md#content-pages) for routes and rendering.
 
-## Shared packages
+## Workspace architecture
 
-| Package                           | Purpose                                                                                                            |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `@repo/stephen-ui`                | shadcn primitives in `src/base`, Daily compositions in `src/daily-components`, shared CSS in `src/styles/base.css` |
-| `@repo/stephen-utils`             | Framework-independent helpers, including `cn`                                                                      |
-| `@repo/stephen-lib`               | Shared integrations and application libraries; currently an empty entry point until a concrete integration exists  |
-| `@repo/stephen-eslint-config`     | Shared base, React, and Next.js ESLint flat configs                                                                |
-| `@repo/stephen-typescript-config` | Shared TypeScript configs                                                                                          |
+| App                                                  | Purpose                                                                                      |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| [`apps/stephen-daily`](apps/stephen-daily/README.md) | Personal publication on port 3000. Its README covers app structure, UI, content, and design. |
+| [`apps/docs`](apps/docs/README.md)                   | Next.js documentation app on port 3001.                                                      |
 
-Use `workspace:*` for internal dependencies. Source packages are consumed directly by Next.js, without a separate library build.
+pnpm links the packages declared in `pnpm-workspace.yaml`. Turborepo runs package scripts according to the task dependencies in `turbo.json`.
+
+### Shared packages
+
+| Package                                                   | Purpose                                                                                                            |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `@repo/stephen-ui`                                        | shadcn primitives in `src/base`, Daily compositions in `src/daily-components`, shared CSS in `src/styles/base.css` |
+| [`stephen-contents`](packages/stephen-contents/README.md) | MDX collections and Velite generation                                                                              |
+| `@repo/stephen-utils`                                     | Framework-independent helpers, including `cn`                                                                      |
+| `@repo/stephen-lib`                                       | Shared integrations and application libraries; currently an empty entry point until a concrete integration exists  |
+| `@repo/stephen-eslint-config`                             | Shared base, React, and Next.js ESLint flat configs                                                                |
+| `@repo/stephen-typescript-config`                         | Shared TypeScript configs                                                                                          |
+
+Use `workspace:*` for internal dependencies. Source packages are consumed directly by Next.js, without a separate library build. See the [shared UI setup](packages/stephen-ui/README.md#styles-in-an-app) for stylesheet and package integration.
 TypeScript is pinned to 6.0.3 to satisfy the installed typescript-eslint peer contract.
 
 ## Editor auto-imports
@@ -141,58 +110,6 @@ if import suggestions are still cached.
 
 Use `@/...` for files inside an app and public package exports such as
 `@repo/stephen-ui/daily-components` for shared components. Avoid importing `packages/.../src` directly.
-
-## UI and styles in an app
-
-Add `@repo/stephen-ui` to the app dependencies, then import the shared stylesheet once in the app's global CSS:
-
-```css
-@import '@repo/stephen-ui/styles.css';
-@source '../';
-```
-
-The source path is relative to the app stylesheet (the example assumes `app/globals.css`).
-The UI stylesheet scans its own `src` directory, includes Tailwind and animation styles,
-and owns the shared shadcn tokens, `--content-max-width`, and `--page-gutter`.
-Use `.dark` on the root element for the dark palette. Override tokens after the import for app-specific themes.
-
-In `postcss.config.mjs`:
-
-```js
-export { default } from '@repo/stephen-ui/postcss.config'
-```
-
-In the Next.js config, include `transpilePackages: ['@repo/stephen-ui', '@repo/stephen-utils', '@repo/stephen-lib']`.
-Import global CSS from the root layout. Both existing apps demonstrate this setup.
-
-```tsx
-import { Button } from '@repo/stephen-ui/base/button'
-import { WelcomeCard } from '@repo/stephen-ui/daily-components'
-import { cn } from '@repo/stephen-utils'
-```
-
-Add primitives using the configured shadcn CLI:
-
-```sh
-pnpm dlx shadcn@latest add input --cwd packages/stephen-ui --yes
-pnpm format
-```
-
-Keep generic primitives in `src/base`. Build Daily components by composing those primitives in `src/daily-components`.
-The UI package includes all 61 components available for its `new-york` preset,
-plus the mobile hook required by Sidebar. Dependencies and shared Chart/Sidebar theme tokens are installed.
-The registry does not provide `code-block`, `questionnaire`, `toast`, or `trace` for this preset;
-use the included Sonner component for toast notifications.
-Wrap tooltip consumers in `TooltipProvider` from `@repo/stephen-ui/base/tooltip`.
-Mount `Toaster` from `@repo/stephen-ui/base/sonner` in an app layout when enabling notifications.
-
-Internal component imports use `@repo/stephen-ui/...` so they resolve consistently in consuming apps.
-Documented line-level ESLint exceptions retain upstream behavior in Carousel, Combobox,
-Sidebar skeleton, the mobile hook, InputGroup's focus addon, and Recharts payload handling;
-shared lint rules remain enabled elsewhere.
-
-The original starter components remain exported at `@repo/stephen-ui/button`, `@repo/stephen-ui/card`, and `@repo/stephen-ui/code` for compatibility.
-App-level `components.json` files point to the shared UI package; copy one when creating another app.
 
 ## Lint and formatting
 

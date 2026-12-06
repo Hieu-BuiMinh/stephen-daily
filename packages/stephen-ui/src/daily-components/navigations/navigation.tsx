@@ -14,7 +14,7 @@ export function DailyNavigation({ children, ...props }: DailyNavigationProps) {
 			{...props}
 			aria-label="Main navigation"
 			delayDuration={150}
-			className="w-full min-w-0 max-w-none flex-col items-stretch font-playfair text-sm font-semibold sm:text-base"
+			className="w-full min-w-0 max-w-none flex-col items-stretch font-serif text-sm font-semibold sm:text-base"
 			viewportProps={{
 				containerClassName: 'relative top-auto left-auto z-auto w-full',
 				className: 'mt-0 w-full rounded-none border-0 bg-transparent shadow-none animate-none! md:w-full',
