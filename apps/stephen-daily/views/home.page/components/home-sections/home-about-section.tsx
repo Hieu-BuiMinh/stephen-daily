@@ -7,7 +7,7 @@ function HomeAboutSection() {
 	return (
 		<NewsGrid className="px-2">
 			<NewsGrid.Section className="flex h-fit flex-col gap-4 md:col-start-1 md:col-end-4">
-				<h2 className="bg-foreground text-background text-[clamp(1.125rem,2vw,1.625rem)] leading-tight font-semibold text-center p-3 uppercase font-yeseva">
+				<h2 className="bg-foreground text-background text-[clamp(1.125rem,2vw,1.625rem)] leading-tight font-semibold text-center p-3 uppercase font-serif">
 					Write Your Own Story
 				</h2>
 				<p className="text-justify text-sm">
@@ -23,7 +23,7 @@ function HomeAboutSection() {
 					maintain. This journal is where I share what I build, the lessons I take from each project, and the
 					ideas that shape my perspective on code, design, and life beyond the screen.
 				</p>
-				<div className="flex flex-col gap-3 font-semibold text-[clamp(1rem,1.8vw,1.5rem)] leading-tight p-3 uppercase font-yeseva text-justify border">
+				<div className="flex flex-col gap-3 font-semibold text-[clamp(1rem,1.8vw,1.5rem)] leading-tight p-3 uppercase text-justify border">
 					<span>Discipline</span>
 					<span>Passion</span>
 					<span>Stoicism</span>
@@ -33,7 +33,7 @@ function HomeAboutSection() {
 			<NewsGrid.Section className="md:col-start-4 md:col-end-13">
 				<NewsGrid className="h-full grid-rows-[auto_1fr]">
 					<NewsGrid.Section className="@container relative flex min-h-72 flex-col gap-4 border-b md:min-h-125">
-						<h3 className="relative z-10 w-[70%] border-b-4 border-double border-foreground pb-4 font-playfair tracking-[-0.045em]">
+						<h3 className="relative z-10 w-[70%] border-b-4 border-double border-foreground pb-4 font-serif tracking-[-0.045em]">
 							<span className="block text-[clamp(1rem,4.3cqw,3.5rem)] leading-[1.15] italic">
 								You are the main -
 							</span>

@@ -36,7 +36,7 @@ export function RetrospectiveTimeline({ posts }: { posts: RetroPost[] }) {
 				{Array.from(postsByYear, ([year, group]) => (
 					<section key={year} id={`year-${year}`} className="relative scroll-mt-24">
 						<div className="contents lg:absolute lg:inset-y-0 lg:right-full lg:mr-8 lg:block">
-							<h2 className="sticky top-(--navbar-height) z-10 mb-4 bg-background/95 font-playfair text-2xl leading-tight font-bold tracking-tight text-foreground tabular-nums lg:mb-0 lg:bg-transparent">
+							<h2 className="sticky top-(--navbar-height) z-10 mb-4 bg-background/95 font-serif text-2xl leading-tight font-bold tracking-tight text-foreground tabular-nums lg:mb-0 lg:bg-transparent">
 								<a
 									href={`#year-${year}`}
 									className="inline-flex items-center gap-3 hover:text-foreground"

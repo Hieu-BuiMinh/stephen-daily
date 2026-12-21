@@ -40,7 +40,7 @@ export function DailyModalTitle({ className, ...props }: ComponentProps<typeof D
 		<DialogTitle
 			{...props}
 			data-slot="daily-modal-title"
-			className={cn('font-playfair text-2xl leading-tight font-bold tracking-tight', className)}
+			className={cn('font-serif text-2xl leading-tight font-bold tracking-tight', className)}
 		/>
 	)
 }

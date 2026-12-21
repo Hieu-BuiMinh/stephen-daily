@@ -33,8 +33,8 @@ const PRELOADER_IMAGES = [
 ]
 
 const HOME_HERO_IMAGES = [
-	'/assets/images/hero/01/hero-bg-v1.png',
-	'/assets/images/hero/01/bitexco-tower.png',
+	'/assets/images/avt/polaroids/polaroid-14.png',
+	'/assets/images/avt/edited/me_18.png',
 	'/assets/images/textures/sky-with-lot-noise.png',
 ]
 

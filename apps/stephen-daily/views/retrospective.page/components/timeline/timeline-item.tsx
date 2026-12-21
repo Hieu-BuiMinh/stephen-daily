@@ -10,18 +10,18 @@ export function TimelineItem({ post }: { post: RetroPost }) {
 						new Date(post.milestone)
 					)}
 				</time>
-				<h3 className="font-playfair text-lg leading-tight font-bold sm:text-xl">
+				<h3 className="font-heathergreen text-[2rem] leading-tight font-normal tracking-[0.025em] wrap-anywhere sm:text-[2.5rem]">
 					<a href={`#post-${post.id}`} className="hover:underline">
 						{post.title}
 					</a>
 				</h3>
 				{post.description && (
-					<p className="font-playfair leading-relaxed text-muted-foreground italic">{post.description}</p>
+					<p className="font-serif leading-relaxed text-muted-foreground italic">{post.description}</p>
 				)}
 			</header>
 			<div
 				data-mdx-body
-				className="prose prose-stone mt-3 min-w-0 max-w-none font-sans wrap-anywhere prose-headings:font-playfair dark:prose-invert [&_figure]:min-w-0 [&_figure]:max-w-full [&_iframe]:max-w-full [&_video]:max-w-full"
+				className="prose prose-stone mt-3 min-w-0 max-w-none font-sans wrap-anywhere prose-headings:font-serif dark:prose-invert [&_figure]:min-w-0 [&_figure]:max-w-full [&_iframe]:max-w-full [&_video]:max-w-full"
 			>
 				<MDXContent code={post.body} />
 			</div>

@@ -75,8 +75,8 @@ function NavbarWeather() {
 
 	return (
 		<div className="min-w-0 space-y-1">
-			<p className="font-playfair text-[10px] font-semibold">Today&apos;s weather</p>
-			<p className="font-playfair text-sm leading-tight sm:text-base">{location.name}</p>
+			<p className="font-serif text-[10px] font-semibold">Today&apos;s weather</p>
+			<p className="font-serif text-sm leading-tight sm:text-base">{location.name}</p>
 			<div aria-live="polite" className="text-[11px] text-muted-foreground">
 				{locationError && <p>{locationError}</p>}
 				{loading && <p>Loading weather…</p>}

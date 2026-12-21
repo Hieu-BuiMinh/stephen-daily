@@ -2,8 +2,8 @@ import { NewsGrid } from '@repo/stephen-ui/daily-components'
 import layout from '../hero-carousel/hero-carousel.module.css'
 import styles from './hero-section-v2.module.css'
 
-// Paste the Viet Nam Quoc Tu Google Maps URL here.
-const MAP_URL = 'https://maps.app.goo.gl/kBUBH3kmRhQ6mvbG7'
+// Paste the Bitexco Google Maps URL here.
+const MAP_URL = 'https://maps.app.goo.gl/QhkkP7oNmvcCK9LQA'
 
 function HeroSectionV2() {
 	return (
@@ -11,60 +11,47 @@ function HeroSectionV2() {
 			<NewsGrid.Section className={`col-start-1 col-end-13 ${layout.frame} ${styles.hero}`}>
 				<div className={styles.poster}>
 					<header className={styles.heading} data-hero-layer="text">
-						<h1 className="font-yeseva">Stephen Daily</h1>
-					</header>
-					<svg aria-hidden="true" focusable="false" className={styles.maskDefinitions}>
-						<defs>
-							<mask
-								id="hero-v2-sky-mask"
-								maskUnits="userSpaceOnUse"
-								x="0"
-								y="0"
-								width="100%"
-								height="100%"
-							>
-								<text
-									className={styles.title}
-									x="50%"
-									y="2%"
-									textAnchor="middle"
-									dominantBaseline="hanging"
-									fill="white"
+						<h1 className={`${styles.title} ${styles.preloaderTitle}`}>
+							Stephen{' '}
+							<span className="text-brand/25 relative inline-block">
+								Daily
+								<span
+									aria-hidden="true"
+									className="text-brand pointer-events-none absolute inset-0 mix-blend-multiply"
+									style={{ filter: 'url("#preloader-title-ink")' }}
 								>
-									Stephen Daily
-								</text>
-								<rect className={styles.imageBody} width="100%" height="100%" fill="white" />
-							</mask>
-						</defs>
-					</svg>
+									Daily
+								</span>
+							</span>
+						</h1>
+					</header>
+					<div className={styles.description}>
+						<p>
+							I love this city in the little moments: coffee on a low stool, a sudden shower, the streets
+							lighting up again.
+						</p>
+						<p>
+							From here, the streets I know by heart look a little different. I could sit up there and
+							watch the city for hours.
+						</p>
+					</div>
+					<div className={styles.artworkLabel}>
+						<p className={styles.artworkCity}>Saigon, Vietnam</p>
+						<p>
+							<a
+								href={MAP_URL || undefined}
+								target="_blank"
+								rel="noopener noreferrer"
+								className={styles.artworkLink}
+							>
+								Bitexco Tower
+							</a>
+						</p>
+					</div>
 					<div aria-hidden="true" className={styles.artwork} data-hero-layer="background" />
-					<div aria-hidden="true" className={styles.subBackground} />
 					<div aria-hidden="true" className={styles.subject} data-hero-layer="subject" />
+					<div aria-hidden="true" className={styles.texture} data-hero-layer="texture" />
 				</div>
-				<div className={styles.artworkLabel}>
-					<p className={styles.artworkCity}>Saigon, Vietnam</p>
-					<p>
-						<a
-							href={MAP_URL || undefined}
-							target="_blank"
-							rel="noopener noreferrer"
-							className={styles.artworkLink}
-						>
-							Vietnam Quoc Tu
-						</a>
-					</p>
-				</div>
-				<div className={styles.description}>
-					<p>
-						A few steps in from the street, the traffic sounds softer. I like taking my time here and
-						looking up at the tiled roofs.
-					</p>
-					<p>
-						This is one of my favorite corners of Saigon. The city is still going about its day, and for a
-						little while I can slow down.
-					</p>
-				</div>
-				<div aria-hidden="true" className={styles.texture} data-hero-layer="texture" />
 			</NewsGrid.Section>
 		</NewsGrid>
 	)

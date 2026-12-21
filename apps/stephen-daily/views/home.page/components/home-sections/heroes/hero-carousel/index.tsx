@@ -5,10 +5,12 @@ import { useEffect, useState } from 'react'
 import HeroSectionV1 from '../01/hero-section-v1'
 import HeroSectionV2 from '../02/hero-section-v2'
 import HeroSectionV3 from '../03/hero-section-v3'
+import HeroSectionV4 from '../04/hero-section-v4'
 import styles from './hero-carousel.module.css'
 
 const SLIDE_DURATION = 30_000
-const slides = [HeroSectionV1, HeroSectionV2, HeroSectionV3]
+const PAUSE_AUTO_ADVANCE = true
+const slides = [HeroSectionV1, HeroSectionV2, HeroSectionV3, HeroSectionV4]
 
 function HeroCarousel() {
 	const introReady = usePreloaderFinished()
@@ -16,7 +18,7 @@ function HeroCarousel() {
 	const ActiveHero = slides[activeSlide]!
 
 	useEffect(() => {
-		if (!introReady) return
+		if (!introReady || PAUSE_AUTO_ADVANCE) return
 
 		const timeout = window.setTimeout(() => {
 			setActiveSlide((slide) => (slide + 1) % slides.length)
@@ -65,7 +67,10 @@ function HeroCarousel() {
 							{activeSlide === slide && (
 								<span
 									className={styles.progress}
-									style={{ animationDuration: `${SLIDE_DURATION}ms` }}
+									style={{
+										animationDuration: `${SLIDE_DURATION}ms`,
+										animationPlayState: PAUSE_AUTO_ADVANCE ? 'paused' : undefined,
+									}}
 								/>
 							)}
 						</span>

@@ -21,6 +21,7 @@ export {
 } from './modal'
 export { BlogPostCard, type BlogPostCardProps } from './cards/blog-post-card'
 export { BlogPostCardV2, type BlogPostCardV2Props } from './cards/blog-post-card-v2'
+export { BlogPostCardV3, type BlogPostCardV3Props } from './cards/blog-post-card-v3'
 export { BlogPostCardHeader, type BlogPostCardHeaderProps } from './cards/blog-post-card/header'
 export { SectionHeaderPrimary, SectionHeaderSecondary, type HeaderContentProps } from './wordings/header'
 export { CopyButton, type CopyButtonProps } from './button/copy-button'

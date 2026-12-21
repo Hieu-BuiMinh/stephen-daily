@@ -10,7 +10,7 @@ export function DetailHeader({ cover, title, description, createdAt, audio }: De
 	return (
 		<header className="">
 			<div className="grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1fr)_auto_auto]">
-				<h1 className="col-span-full min-w-0 px-4 py-5 font-playfair text-3xl leading-[1.4] font-black tracking-tight text-balance sm:text-4xl md:col-span-1 md:flex md:items-center md:px-8 md:py-7 md:leading-tight lg:text-5xl">
+				<h1 className="col-span-full min-w-0 px-4 py-5 font-heathergreen text-[clamp(2.75rem,6.25vw,6rem)] leading-tight font-normal text-balance wrap-anywhere md:col-span-1 md:flex md:items-center md:px-8 md:py-7">
 					{title}
 				</h1>
 				{cover && (

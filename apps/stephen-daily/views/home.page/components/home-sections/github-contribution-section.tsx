@@ -12,7 +12,6 @@ function GithubContributionSection() {
 					</>
 				}
 				subtitle="My commit history across the months and years."
-				actions={<span className="font-mono text-xs">Day by day. Year by year.</span>}
 			/>
 			<GitHubContributions />
 		</GridRow>

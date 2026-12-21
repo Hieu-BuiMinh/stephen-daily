@@ -316,7 +316,7 @@ export default function PreloaderCurtains() {
 						/>
 					</div>
 					<div className="absolute inset-x-4 top-[24dvh] z-10 mx-auto w-fit max-w-full -translate-y-1/2 text-[#262626]">
-						<p className="font-playfair font-semibold mb-1 text-[clamp(1rem,2.3vmin,1.75rem)] leading-tight">
+						<p className="font-serif font-semibold mb-1 text-[clamp(1rem,2.3vmin,1.75rem)] leading-tight">
 							A personal journal
 						</p>
 						<p className="font-yeseva text-center text-[clamp(2.65rem,12vmin,8.75rem)] leading-[0.88] font-medium tracking-[-0.065em] whitespace-nowrap italic">
@@ -332,12 +332,9 @@ export default function PreloaderCurtains() {
 								</span>
 							</span>
 						</p>
-						<p className="font-playfair font-semibold mt-2 text-right text-[clamp(0.9375rem,2.2vmin,1.625rem)] leading-snug">
-							Notes on{' '}
-							<em className="font-(family-name:--font-grape-nuts) font-extralight text-[1.45em] leading-none text-[#a05639] not-italic">
-								design
-							</em>
-							, code, and everyday life.
+						<p className="font-serif font-semibold mt-2 text-right text-[clamp(0.9375rem,2.2vmin,1.625rem)] leading-snug">
+							Notes on <em className="text-[1.45em] leading-none text-[#a05639] italic">design</em>, code,
+							and everyday life.
 						</p>
 					</div>
 				</div>
