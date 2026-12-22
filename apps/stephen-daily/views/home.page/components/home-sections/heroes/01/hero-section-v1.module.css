@@ -1,21 +1,36 @@
 .hero {
+	--hero-enter-easing: cubic-bezier(0.22, 1, 0.36, 1);
 	overflow: clip;
 }
 
 .leftArtwork {
 	display: none;
+	overflow: clip;
+}
+
+.leftImage {
+	object-fit: cover;
+	object-position: right 30%;
+	animation: landscape-enter 1100ms var(--hero-enter-easing) both;
+}
+
+.leftImage:first-child {
+	filter: grayscale(1);
+	transition: filter 350ms ease;
+}
+
+.leftArtwork:hover .leftImage:first-child {
+	filter: grayscale(0);
 }
 
 .leftPortrait {
 	position: absolute;
-	bottom: 0;
-	left: 0;
-	width: auto;
-	max-width: 100%;
-	height: 79%;
-	object-fit: contain;
-	object-position: left bottom;
-	filter: grayscale(1) sepia(0.18) contrast(1.25);
+	inset: 0 0 auto auto;
+	width: 85%;
+	height: 100%;
+	object-position: right 26%;
+	filter: url('#hero-portrait-outline');
+	animation: photo-enter 850ms var(--hero-enter-easing) 160ms both;
 }
 
 .polaroid {
@@ -23,7 +38,7 @@
 	justify-self: center;
 	height: 100%;
 	aspect-ratio: 940 / 1673;
-	animation: rise 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+	animation: polaroid-enter 750ms var(--hero-enter-easing) 100ms both;
 	background: url('/assets/images/avt/polaroids/polaroid-14.png') center / 100% 100% no-repeat;
 }
 
@@ -45,7 +60,7 @@
 	white-space: nowrap;
 	writing-mode: vertical-rl;
 	rotate: 180deg;
-	animation: title-slide-out 750ms cubic-bezier(0.22, 1, 0.36, 1) 650ms both;
+	animation: title-slide-out 700ms var(--hero-enter-easing) 500ms both;
 }
 
 /* The camera UI is baked into the image. Clip the cutout to the photo area. */
@@ -66,7 +81,7 @@
 	width: 45%;
 	height: auto;
 	margin-bottom: -6px;
-	animation: rise 950ms cubic-bezier(0.22, 1, 0.36, 1) 650ms both;
+	animation: photo-enter 750ms var(--hero-enter-easing) 350ms both;
 }
 
 @media (min-width: 1024px) {
@@ -80,10 +95,10 @@
 		position: relative;
 		display: block;
 		flex: 1;
-		background: url('/assets/images/hero/01/left-bg.png') center / cover no-repeat;
 	}
 
 	.polaroid {
+		--polaroid-enter-offset: 130% 0;
 		flex: none;
 	}
 
@@ -101,9 +116,21 @@
 	}
 }
 
-@keyframes rise {
+@keyframes landscape-enter {
 	from {
-		transform: translateY(100%);
+		translate: -100% 0;
+	}
+}
+
+@keyframes polaroid-enter {
+	from {
+		translate: var(--polaroid-enter-offset, 0 100%);
+	}
+}
+
+@keyframes photo-enter {
+	from {
+		translate: 0 100%;
 	}
 }
 
@@ -114,6 +141,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.leftImage:first-child {
+		transition: none;
+	}
+
+	.leftImage,
+	.leftPortrait,
 	.polaroid,
 	.title,
 	.portrait {

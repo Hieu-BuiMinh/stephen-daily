@@ -57,18 +57,24 @@ export function TopicsPageView() {
 
 			<GridSeparator className="h-12 m-0" />
 
-			<ul className="grid divide-y sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3">
+			<ul className="mt-4 grid divide-y border-t border-border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3">
 				{topicCollections.map((collection) => (
-					<li key={collection.slug} className="border-border p-6 sm:border-r sm:border-b">
-						<h2 className="font-serif text-2xl font-bold">
-							<Link href={`/topics/${collection.slug}`} className="hover:text-brand-text">
+					<li
+						key={collection.slug}
+						className="border-border sm:border-b sm:max-lg:even:border-l lg:[&:not(:nth-child(3n+1))]:border-l"
+					>
+						<Link
+							href={`/topics/${collection.slug}`}
+							className="group block h-full p-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
+						>
+							<h2 className="font-serif text-2xl font-bold group-hover:text-brand-text">
 								{collection.title}
-							</Link>
-						</h2>
-						<p className="mt-3 text-sm text-muted-foreground">{collection.description}</p>
-						<p className="mt-5 font-mono text-xs text-brand-text">
-							{getPublishedPosts([collection]).length} published posts
-						</p>
+							</h2>
+							<p className="mt-3 text-sm text-muted-foreground">{collection.description}</p>
+							<p className="mt-5 font-mono text-xs text-brand-text">
+								{getPublishedPosts([collection]).length} published posts
+							</p>
+						</Link>
 					</li>
 				))}
 			</ul>

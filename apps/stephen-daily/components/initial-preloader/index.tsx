@@ -71,16 +71,30 @@ export default function InitialPreloader({ children }: PropsWithChildren) {
 	}, [])
 
 	useEffect(() => {
-		const images = window.location.pathname === '/' ? [...PRELOADER_IMAGES, ...HOME_HERO_IMAGES] : PRELOADER_IMAGES
+		const isHome = window.location.pathname === '/'
+		const sources = isHome ? [...PRELOADER_IMAGES, ...HOME_HERO_IMAGES] : PRELOADER_IMAGES
+		const images = sources.map((src) => {
+			const image = new Image()
+			image.src = src
+			return image
+		})
+
+		if (isHome) {
+			for (const image of document.querySelectorAll<HTMLImageElement>('[data-hero-preload] img')) {
+				if (image.getClientRects().length === 0) continue
+				// Let the browser load the responsive source used by the visible hero.
+				image.loading = 'eager'
+				images.push(image)
+			}
+		}
+
 		let completed = 0
 		let displayed = 0
 		const onImageSettled = () => {
 			completed += 1
 		}
 
-		for (const src of images) {
-			const image = new Image()
-			image.src = src
+		for (const image of images) {
 			// A failed image must not keep the curtain closed.
 			void image.decode().then(onImageSettled, onImageSettled)
 		}

@@ -18,7 +18,7 @@ export function CollectionPostGroups({ topic }: { topic: TopicCollection }) {
 							</Link>
 						}
 					/>
-					<PostList posts={getPublishedPosts([topic], group.slug).slice(0, 4)} />
+					<PostList flushBottom posts={getPublishedPosts([topic], group.slug).slice(0, 4)} />
 				</section>
 			))}
 		</>

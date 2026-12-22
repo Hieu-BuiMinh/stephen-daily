@@ -16,15 +16,43 @@ export default function HeroSectionV1() {
 						<feComposite in="solidOutline" in2="gap" operator="out" result="outline" />
 						<feComposite in="SourceGraphic" in2="outline" operator="over" />
 					</filter>
+					<filter id="hero-portrait-outline" colorInterpolationFilters="sRGB">
+						<feMorphology in="SourceAlpha" operator="dilate" radius="5" result="expanded" />
+						<feFlood floodColor="#fffdf5" />
+						<feComposite in2="expanded" operator="in" result="outline" />
+						<feTurbulence
+							type="fractalNoise"
+							baseFrequency="0.14"
+							numOctaves="2"
+							seed="17"
+							result="noise"
+						/>
+						<feDisplacementMap
+							in="outline"
+							in2="noise"
+							scale="8"
+							xChannelSelector="R"
+							yChannelSelector="G"
+							result="roughOutline"
+						/>
+						<feComposite in="SourceGraphic" in2="roughOutline" operator="over" />
+					</filter>
 				</svg>
-				<div className={styles.leftArtwork}>
+				<div className={styles.leftArtwork} data-hero-preload>
 					<Image
-						src="/assets/images/avt/edited/me_20.png"
-						alt="Portrait of Stephen"
-						width={1066}
-						height={1476}
+						src="/assets/images/avt/edited/bg-cloudy-hillside-garden-landscape.png"
+						alt=""
+						fill
 						sizes="(min-width: 1024px) 50vw, 1px"
-						className={styles.leftPortrait}
+						className={styles.leftImage}
+					/>
+					<Image
+						src="/assets/images/avt/edited/me_21.png"
+						alt="Portrait of Stephen"
+						width={941}
+						height={1672}
+						sizes="(min-width: 1024px) 50vw, 1px"
+						className={`${styles.leftImage} ${styles.leftPortrait}`}
 					/>
 				</div>
 				<div className={styles.polaroid}>
