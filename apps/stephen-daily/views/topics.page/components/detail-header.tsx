@@ -21,7 +21,7 @@ export function DetailHeader({ cover, title, description, createdAt, audio }: De
 								alt={title}
 								fill
 								unoptimized
-								preview={false}
+								preview
 								sizes="(min-width: 1024px) 184px, (min-width: 768px) 152px, 80vw"
 								className="object-cover"
 							/>

@@ -9,7 +9,6 @@ import { BuddhismPageView } from '@/views/topics.page/pages/collections.page/pag
 import { StoriesPageView } from '@/views/topics.page/pages/collections.page/pages/others/pages/single'
 import { JournalingPageView } from '@/views/topics.page/pages/collections.page/pages/others/pages/journaling'
 import { InnerCompassPageView } from '@/views/topics.page/pages/collections.page/pages/others/pages/inner-compass'
-import { YearRecapPageView } from '@/views/topics.page/pages/collections.page/pages/others/pages/year-recap'
 
 type Props = { params: Promise<{ collection: string; type: string }> }
 
@@ -54,8 +53,6 @@ export default async function TypePage({ params }: Props) {
 				return <JournalingPageView topic={topic} group={group} />
 			case 'inner-compass':
 				return <InnerCompassPageView topic={topic} group={group} />
-			case 'year-recap':
-				return <YearRecapPageView topic={topic} group={group} />
 		}
 	}
 

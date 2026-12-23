@@ -1,0 +1,119 @@
+.poster {
+	padding: clamp(0.75rem, 2.5vw, 2rem);
+	padding-block-start: 0;
+}
+
+.header {
+	position: relative;
+	z-index: 3;
+	display: grid;
+	gap: 0.75rem;
+	padding: clamp(1.25rem, 3vw, 2.5rem) clamp(0.5rem, 3vw, 2rem);
+	padding-inline-start: calc(var(--rail-start) + var(--rail-width) + clamp(0.75rem, 3vw, 2.5rem));
+}
+
+.title {
+	font-size: clamp(2rem, 5.5vw, 4.5rem);
+	line-height: 1;
+}
+
+.timeline {
+	--rail-width: 24%;
+	--rail-start: 0%;
+	position: relative;
+	isolation: isolate;
+}
+
+.timeline::before,
+.timeline::after {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: var(--rail-start);
+	width: var(--rail-width);
+	pointer-events: none;
+	content: '';
+}
+
+.timeline::before {
+	z-index: 1;
+	background: var(--brand);
+	opacity: 0.72;
+}
+
+.timeline::after {
+	z-index: 2;
+	background: url('/assets/images/textures/old-photo-texture.png') 43% center / cover no-repeat;
+	filter: grayscale(1) contrast(1.25);
+	mix-blend-mode: screen;
+	opacity: 0.6;
+}
+
+.entry {
+	display: grid;
+	grid-template-columns: var(--rail-width) minmax(0, 1fr);
+	grid-template-areas:
+		'year photo'
+		'year caption';
+	align-items: center;
+	gap: 0.75rem 0;
+	padding-block: 1rem;
+}
+
+.year {
+	grid-area: year;
+	z-index: 3;
+	justify-self: center;
+	inline-size: 2ch;
+	font-size: clamp(2.75rem, 10vw, 8rem);
+	line-height: 0.8;
+	text-align: center;
+	color: #fffdf5;
+}
+
+.photo {
+	position: relative;
+	grid-area: photo;
+	aspect-ratio: 4 / 3;
+	margin-inline-start: 0.75rem;
+	background: var(--muted);
+	filter: grayscale(0.85);
+}
+
+.caption {
+	grid-area: caption;
+	align-self: start;
+	padding-inline: clamp(0.75rem, 3vw, 2.5rem);
+}
+
+@media (width >= 768px) {
+	.header {
+		padding-inline: 0 calc(100% - var(--rail-start) + 0.75rem);
+	}
+
+	.timeline {
+		--rail-width: 21%;
+		--rail-start: 39.5%;
+	}
+
+	.entry {
+		grid-template-columns: minmax(0, 1fr) var(--rail-width) minmax(0, 1fr);
+		grid-template-areas: 'photo year caption';
+		padding-block: clamp(1rem, 3vw, 2.25rem);
+	}
+
+	li:nth-child(even) > .entry {
+		grid-template-areas: 'caption year photo';
+	}
+
+	li:nth-child(even) > .entry .caption {
+		text-align: right;
+	}
+
+	.photo {
+		margin-inline: 0 -10%;
+	}
+
+	li:nth-child(even) > .entry .photo {
+		margin-inline: -10% 0;
+	}
+}

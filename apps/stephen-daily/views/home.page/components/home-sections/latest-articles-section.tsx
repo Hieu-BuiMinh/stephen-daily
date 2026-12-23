@@ -16,7 +16,7 @@ function LatestArticlesSection() {
 					</Link>
 				}
 			/>
-			<PostList posts={getPublishedPosts(topicCollections).slice(0, 4)} />
+			<PostList flushBottom posts={getPublishedPosts(topicCollections).slice(0, 4)} />
 		</section>
 	)
 }

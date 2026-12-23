@@ -1,68 +1,73 @@
 import { NewsGrid } from '@repo/stephen-ui/daily-components'
-import type { CSSProperties } from 'react'
-import styles from '../02/hero-section-v2.module.css'
 import layout from '../hero-carousel/hero-carousel.module.css'
-import localStyles from './hero-section-v4.module.css'
+import styles from './hero-section-v4.module.css'
 
-const artwork = {
-	'--hero-background-image': "url('/assets/images/hero/04/hero-bg-v3.png')",
-	'--hero-subject-image': "url('/assets/images/hero/04/saigon%20notre-dame-basilica.png')",
-} as CSSProperties
+// Paste the Viet Nam Quoc Tu Google Maps URL here.
+const MAP_URL = 'https://maps.app.goo.gl/kBUBH3kmRhQ6mvbG7'
 
-const places: { name: string; mapUrl?: string }[] = [
-	{ name: 'Saigon Notre-Dame Cathedral' },
-	{ name: 'Nguyen Van Binh Book Street' },
-]
-
-export default function HeroSectionV4() {
+function HeroSectionV4() {
 	return (
 		<NewsGrid>
-			<NewsGrid.Section className={`col-start-1 col-end-13 ${layout.frame} ${styles.hero}`} style={artwork}>
+			<NewsGrid.Section className={`col-start-1 col-end-13 ${layout.frame} ${styles.hero}`}>
 				<div className={styles.poster}>
 					<header className={styles.heading} data-hero-layer="text">
-						<h1 className={styles.title}>Stephen Daily</h1>
+						<h1 className="font-yeseva">Stephen Daily</h1>
 					</header>
-					<div
-						aria-hidden="true"
-						className={`${styles.artwork} ${localStyles.background}`}
-						data-hero-layer="background"
-					/>
-					<div aria-hidden="true" className={localStyles.bubble} />
+					<svg aria-hidden="true" focusable="false" className={styles.maskDefinitions}>
+						<defs>
+							<mask
+								id="hero-v2-sky-mask"
+								maskUnits="userSpaceOnUse"
+								x="0"
+								y="0"
+								width="100%"
+								height="100%"
+							>
+								<text
+									className={styles.title}
+									x="50%"
+									y="2%"
+									textAnchor="middle"
+									dominantBaseline="hanging"
+									fill="white"
+								>
+									Stephen Daily
+								</text>
+								<rect className={styles.imageBody} width="100%" height="100%" fill="white" />
+							</mask>
+						</defs>
+					</svg>
+					<div aria-hidden="true" className={styles.artwork} data-hero-layer="background" />
+					<div aria-hidden="true" className={styles.subBackground} />
 					<div aria-hidden="true" className={styles.subject} data-hero-layer="subject" />
-					<div aria-hidden="true" className={styles.texture} data-hero-layer="texture" />
-					<div className={localStyles.details}>
-						<div className={localStyles.description}>
-							<p>
-								The cathedral was close to my university. Those two towers still take me back to my
-								student days.
-							</p>
-							<p>
-								Just around the corner is Book Street. I think of the two places as one small piece of
-								those years.
-							</p>
-						</div>
-						<div className={localStyles.places}>
-							<p className={styles.artworkCity}>Saigon, Vietnam</p>
-							{places.map(({ name, mapUrl }) => (
-								<p key={name}>
-									{mapUrl ? (
-										<a
-											href={mapUrl}
-											target="_blank"
-											rel="noopener noreferrer"
-											className={styles.artworkLink}
-										>
-											{name}
-										</a>
-									) : (
-										<span className={styles.artworkLink}>{name}</span>
-									)}
-								</p>
-							))}
-						</div>
-					</div>
 				</div>
+				<div className={styles.artworkLabel}>
+					<p className={styles.artworkCity}>Saigon, Vietnam</p>
+					<p>
+						<a
+							href={MAP_URL || undefined}
+							target="_blank"
+							rel="noopener noreferrer"
+							className={styles.artworkLink}
+						>
+							Vietnam Quoc Tu
+						</a>
+					</p>
+				</div>
+				<div className={styles.description}>
+					<p>
+						A few steps in from the street, the traffic sounds softer. I like taking my time here and
+						looking up at the tiled roofs.
+					</p>
+					<p>
+						This is one of my favorite corners of Saigon. The city is still going about its day, and for a
+						little while I can slow down.
+					</p>
+				</div>
+				<div aria-hidden="true" className={styles.texture} data-hero-layer="texture" />
 			</NewsGrid.Section>
 		</NewsGrid>
 	)
 }
+
+export default HeroSectionV4

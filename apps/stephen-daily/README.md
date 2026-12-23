@@ -36,19 +36,21 @@ See the [app manifest](package.json) for direct dependencies and the [UI manifes
 
 ## Content pages
 
-| Collection URL     | Types                                                                                 |
-| ------------------ | ------------------------------------------------------------------------------------- |
-| `/topics/dev`      | `post`, `short`                                                                       |
-| `/topics/books`    | `life-habits`, `productivity`, `others`                                               |
-| `/topics/others`   | `ba-zi`, `i-ching`, `buddhism`, `single`, `journaling`, `inner-compass`, `year-recap` |
-| `/topics/doc`      | `doc`                                                                                 |
-| `/topics/projects` | `project`                                                                             |
-| `/topics/retro`    | `milestone`, `recap` (from `retroType`)                                               |
+| Collection URL     | Types                                                                   |
+| ------------------ | ----------------------------------------------------------------------- |
+| `/topics/dev`      | `post`, `short`                                                         |
+| `/topics/books`    | `life-habits`, `productivity`, `others`                                 |
+| `/topics/others`   | `ba-zi`, `i-ching`, `buddhism`, `single`, `journaling`, `inner-compass` |
+| `/topics/doc`      | `doc`                                                                   |
+| `/topics/projects` | `project`                                                               |
+| `/topics/retro`    | `milestone`, `recap` (from `retroType`)                                 |
 
 Lists live at `/topics/[collection]/[type]`; details at
 `/topics/[collection]/[type]/[id]`. The ID comes from MDX frontmatter.
 Unknown collections/types/IDs and unpublished posts return 404. Metadata uses the
 same lookup and the detail route for its canonical path.
+
+Published annual recaps appear at `/year-recap`, with details at `/year-recap/[year]`.
 
 All lists use MDX `published` as their source of truth. They sort `createdAt`
 newest first, with undated posts last. Collection previews and the home page take
