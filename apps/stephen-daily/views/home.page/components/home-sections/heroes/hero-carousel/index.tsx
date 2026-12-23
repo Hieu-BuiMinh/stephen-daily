@@ -6,11 +6,12 @@ import HeroSectionV1 from '../01/hero-section-v1'
 import HeroSectionV2 from '../02/hero-section-v2'
 import HeroSectionV3 from '../03/hero-section-v3'
 import HeroSectionV4 from '../04/hero-section-v4'
+import HeroSectionV5 from '../05/hero-section-v5'
 import styles from './hero-carousel.module.css'
 
 const SLIDE_DURATION = 30_000
 const PAUSE_AUTO_ADVANCE = true
-const slides = [HeroSectionV1, HeroSectionV2, HeroSectionV3, HeroSectionV4]
+const slides = [HeroSectionV1, HeroSectionV2, HeroSectionV3, HeroSectionV4, HeroSectionV5]
 
 function HeroCarousel() {
 	const introReady = usePreloaderFinished()

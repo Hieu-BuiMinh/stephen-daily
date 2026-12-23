@@ -37,7 +37,7 @@ const navItems: DailyNavItemData[] = [
 				href: '/topics/others',
 			},
 			{ label: 'Retrospective', subtitle: 'Looking back on my journey.', href: '/retrospective' },
-			{ label: 'Year Recap', subtitle: 'Reflections on the past year.', href: '/topics/others/year-recap' },
+			{ label: 'Year Recap', subtitle: 'Reflections on the past year.', href: '/year-recap' },
 			{ label: 'Album', subtitle: 'An archive of moments worth keeping.' },
 			{ label: 'Short Spark', subtitle: 'Videos worth sharing.' },
 			{ label: 'Overview', subtitle: 'How this website came to be.' },

@@ -21,7 +21,7 @@
 	}
 
 	.grid > li:last-child:not(:nth-child(2n)) {
-		border-right: 1px solid var(--border);
+		box-shadow: 1px 0 var(--border);
 	}
 
 	.grid[data-flush-bottom] > li:not(:has(~ li:nth-child(2n + 1))) {
@@ -39,7 +39,7 @@
 	}
 
 	.grid > li:last-child:not(:nth-child(3n)) {
-		border-right: 1px solid var(--border);
+		box-shadow: 1px 0 var(--border);
 	}
 
 	.grid[data-flush-bottom] > li:not(:has(~ li:nth-child(3n + 1))) {
@@ -57,7 +57,7 @@
 	}
 
 	.grid > li:last-child:not(:nth-child(5n)) {
-		border-right: 1px solid var(--border);
+		box-shadow: 1px 0 var(--border);
 	}
 
 	.grid[data-flush-bottom] > li:not(:has(~ li:nth-child(5n + 1))) {

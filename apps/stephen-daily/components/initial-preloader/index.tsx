@@ -1,7 +1,9 @@
 /* eslint-disable turbo/no-undeclared-env-vars */
 'use client'
 
+import { HERO_PHOTO_SIZES, heroPhotos } from '@/views/home.page/components/home-sections/heroes/02/hero-photos'
 import { DailyProgressBar } from '@repo/stephen-ui/daily-components'
+import { getImageProps } from 'next/image'
 import {
 	createContext,
 	useContext,
@@ -32,10 +34,17 @@ const PRELOADER_IMAGES = [
 	'/assets/images/vintage/vibrant-vineyard-02/5.webp',
 ]
 
-const HOME_HERO_IMAGES = [
+const UPCOMING_HERO_IMAGES = [
 	'/assets/images/avt/polaroids/polaroid-14.png',
 	'/assets/images/avt/edited/me_18.png',
 	'/assets/images/textures/sky-with-lot-noise.png',
+	'/assets/images/hero/03/hero-bg-v1.png',
+	'/assets/images/hero/03/bitexco-tower.png',
+	'/assets/images/hero/04/hero-bg-v2.png',
+	'/assets/images/hero/04/hero-subbg-v2.png',
+	'/assets/images/hero/04/vietnam-quoc-tu.png',
+	'/assets/images/hero/05/hero-bg-v3.png',
+	'/assets/images/hero/05/saigon%20notre-dame-basilica.png',
 ]
 
 const PreloaderFinishedContext = createContext(true)
@@ -72,8 +81,7 @@ export default function InitialPreloader({ children }: PropsWithChildren) {
 
 	useEffect(() => {
 		const isHome = window.location.pathname === '/'
-		const sources = isHome ? [...PRELOADER_IMAGES, ...HOME_HERO_IMAGES] : PRELOADER_IMAGES
-		const images = sources.map((src) => {
+		const images = PRELOADER_IMAGES.map((src) => {
 			const image = new Image()
 			image.src = src
 			return image
@@ -110,6 +118,26 @@ export default function InitialPreloader({ children }: PropsWithChildren) {
 
 		return () => window.clearInterval(timer)
 	}, [])
+
+	useEffect(() => {
+		if (!ready || window.location.pathname !== '/') return
+
+		// Warm the remaining slides as the curtains open without holding the loading screen for them.
+		for (const src of UPCOMING_HERO_IMAGES) {
+			const image = new Image()
+			image.fetchPriority = 'low'
+			image.src = src
+		}
+
+		for (const { src, title } of heroPhotos) {
+			const { props } = getImageProps({ src, alt: title, fill: true, sizes: HERO_PHOTO_SIZES })
+			const image = new Image()
+			image.fetchPriority = 'low'
+			image.sizes = HERO_PHOTO_SIZES
+			image.srcset = props.srcSet ?? ''
+			image.src = props.src
+		}
+	}, [ready])
 
 	useEffect(() => {
 		const screen = screenRef.current

@@ -1,4 +1,4 @@
-import { bookRecap, devPost, projectPost, shortWriting } from 'stephen-contents'
+import { bookRecap, devPost, projectPost, retroPost, shortWriting } from 'stephen-contents'
 import type { BookRecap, DevBlogPost, DocBlogPost, ProjectPost, RetroPost, ShortWriting } from 'stephen-contents/types'
 
 export type ContentPost = BookRecap | DevBlogPost | DocBlogPost | ProjectPost | RetroPost | ShortWriting
@@ -50,7 +50,6 @@ export const topicCollections: TopicCollection[] = [
 			{ slug: 'single', title: 'Stories' },
 			{ slug: 'journaling', title: 'Journaling' },
 			{ slug: 'inner-compass', title: 'Inner compass' },
-			{ slug: 'year-recap', title: 'Year in review' },
 		],
 		posts: shortWriting.map((post) => ({ collection: 'others', type: post.type, post })),
 	},
@@ -61,6 +60,14 @@ export const projectPosts: TopicPost[] = projectPost.map((post) => ({
 	type: 'project',
 	post,
 }))
+
+export const yearRecapPosts: TopicPost[] = retroPost.flatMap((post) =>
+	post.retroType === 'RECAP'
+		? (post.hashTags ?? [])
+				.filter((tag) => /^\d{4}$/.test(tag))
+				.map((year) => ({ collection: 'year-recap', type: year, post }))
+		: []
+)
 
 export function getPublishedPosts(collections: Pick<TopicCollection, 'posts'>[], type?: string): TopicPost[] {
 	return collections
@@ -80,6 +87,7 @@ export function getTopicPost({ collection, type, id }: { collection: string; typ
 
 export function getPostHref({ collection, type, post }: TopicPost) {
 	if (collection === 'projects') return `/projects/${encodeURIComponent(post.id)}`
+	if (collection === 'year-recap') return `/year-recap/${type}`
 	return `/topics/${collection}/${type}/${encodeURIComponent(post.id)}`
 }
 

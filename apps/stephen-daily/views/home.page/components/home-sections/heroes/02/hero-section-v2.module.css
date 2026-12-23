@@ -1,165 +1,110 @@
-@reference '../../../../../../app/globals.css';
-
 .hero {
-	/* Set each image independently with url('/assets/images/...'). */
-	--hero-background-image: url('/assets/images/hero/02/hero-bg-v1.png');
-	--hero-subject-image: url('/assets/images/hero/02/bitexco-tower.png');
-	--hero-texture-image: url('/assets/images/textures/sky-with-lot-noise.png');
-	--hero-subject-width: 88%;
-	--hero-subject-top: 8%;
-	--hero-background-top: 54%;
-	--hero-ink: var(--foreground);
+	grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+	align-items: start;
+	gap: clamp(0.75rem, 2vw, 1.75rem);
+	padding-inline: 0.5rem clamp(0.75rem, 9vw, 7rem);
 }
 
-.poster {
-	@apply @container relative isolate overflow-hidden min-h-0;
+.polaroid {
+	position: relative;
+	justify-self: start;
+	width: min(100%, 45svh);
+	aspect-ratio: 940 / 1673;
+	background: url('/assets/images/avt/polaroids/polaroid-14.png') center / 100% 100% no-repeat;
 }
 
-.subject,
-.texture {
-	@apply pointer-events-none absolute;
+.viewfinder {
+	position: absolute;
+	inset: 6.45% 0 18.3%;
+	display: flex;
+	align-items: end;
+	justify-content: center;
+	overflow: hidden;
 }
 
-.heading {
-	@apply absolute inset-x-0 z-2 text-(--hero-ink);
-	top: 2%;
+.portrait {
+	width: 45%;
+	height: auto;
+	margin-bottom: -6px;
+	filter: url('#hero-sticker-outline');
 }
 
-.title {
-	@apply m-0 text-brand-text font-yeseva font-normal whitespace-nowrap;
-	font-size: 15cqw;
-	line-height: 0.95;
-	letter-spacing: -0.06em;
+.photos {
+	display: grid;
+	gap: clamp(0.5rem, 1.25vw, 1rem);
 }
 
-.title.preloaderTitle {
-	@apply text-(--hero-ink) italic;
-	line-height: 0.88;
-	letter-spacing: -0.065em;
-}
-
-.description {
-	@apply absolute inset-x-0 z-2 hidden justify-between px-2 text-muted-foreground sm:grid;
-	top: 32%;
-	grid-template-columns: 24% 24%;
-	font-family: var(--font-geist-sans), sans-serif;
-	font-size: var(--hero-description-size);
-	line-height: 1.4;
-}
-
-.description p:last-child {
-	@apply text-right;
-}
-
-.artworkLabel {
-	@apply absolute right-2 z-5 flex flex-col items-end gap-1 border-b border-brand-text pb-1 text-right leading-none;
-	bottom: calc(100% - var(--hero-background-top) + 1%);
-}
-
-.artworkCity {
-	@apply font-mono text-muted-foreground uppercase;
-	font-size: clamp(9px, 1.15cqw, 12px);
-	letter-spacing: 0.08em;
-}
-
-.artworkLink {
-	@apply font-serif font-semibold text-(--hero-ink) underline-offset-4 hover:underline focus-visible:underline;
-	font-size: var(--hero-map-link-size);
-}
-
-.artwork {
-	@apply absolute inset-x-0 bottom-0 z-1 bg-secondary bg-center bg-cover bg-no-repeat;
-	top: var(--hero-background-top);
-	background-image: var(--hero-background-image);
-	filter: saturate(0.5) contrast(0.94);
-}
-
-.subject {
-	@apply bottom-0 left-1/2 z-3;
-	top: var(--hero-subject-top);
-	width: var(--hero-subject-width);
-	background: var(--hero-subject-image) center bottom / contain no-repeat;
-	transform: translate(-50%, 0);
-	filter: saturate(0.7) contrast(0.96) url('#hero-subject-outline');
-}
-
-.texture {
-	@apply inset-0 z-4 mix-blend-multiply opacity-20;
-	background: var(--hero-texture-image) center / 480px auto repeat;
-	filter: grayscale(1) contrast(1.2);
+.photo {
+	display: grid;
+	align-items: start;
+	gap: 0.375rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.artwork {
-		animation: background-enter 1300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+	.portrait {
+		animation: portrait-enter 750ms cubic-bezier(0.22, 1, 0.36, 1) 350ms backwards;
 	}
 
-	.subject {
-		animation: subject-enter 1600ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+	.photos > * {
+		animation: caption-enter 550ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 	}
 
-	.heading,
-	.description p,
-	.artworkLabel p {
-		animation: text-enter 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+	.photos > :nth-child(2) {
+		animation-delay: 110ms;
 	}
 
-	.heading {
-		animation-delay: 180ms;
+	.photos > :nth-child(3) {
+		animation-delay: 220ms;
 	}
 
-	.description p:first-child {
-		animation-delay: 450ms;
-	}
-
-	.description p:last-child {
-		animation-delay: 600ms;
-	}
-
-	.artworkLabel p:first-child {
-		animation-delay: 750ms;
-	}
-
-	.artworkLabel p:last-child {
-		animation-delay: 850ms;
+	.photos > :last-child {
+		animation-delay: 330ms;
 	}
 }
 
-@keyframes background-enter {
+@keyframes portrait-enter {
 	from {
-		transform: translateX(-100%);
-	}
-	to {
-		transform: translateX(0);
+		translate: 0 100%;
 	}
 }
 
-@keyframes subject-enter {
-	from {
-		transform: translate(-50%, 100%);
-	}
-	to {
-		transform: translate(-50%, 0);
-	}
-}
-
-@keyframes text-enter {
+@keyframes caption-enter {
 	from {
 		opacity: 0;
-		translate: 0 14px;
-	}
-	to {
-		opacity: 1;
-		translate: 0 0;
+		translate: 0 0.75rem;
 	}
 }
 
-@media (min-width: 1024px) {
-	.heading {
-		@apply text-center;
+.thumbnail {
+	position: relative;
+	width: min(100%, 14cqw);
+	aspect-ratio: 1;
+	overflow: hidden;
+}
+
+.caption {
+	max-width: 27ch;
+	font-size: clamp(0.6875rem, 1.25cqw, 0.9375rem);
+	line-height: 1.3;
+}
+
+@media (width >= 768px) {
+	.hero {
+		grid-template-columns: max-content minmax(0, 1fr);
 	}
 
-	.title {
-		font-size: clamp(80px, 13cqw, 156px);
+	.polaroid {
+		width: auto;
+		max-width: 100%;
+		height: 100%;
+	}
+
+	.photo {
+		grid-template-columns: min(50%, 22svh, 17rem) minmax(0, 1fr);
+		gap: clamp(0.75rem, 1.5vw, 1.25rem);
+	}
+
+	.thumbnail {
+		width: 100%;
 	}
 }

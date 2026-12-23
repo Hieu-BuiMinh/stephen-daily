@@ -8,14 +8,6 @@ export default function HeroSectionV1() {
 		<NewsGrid>
 			<NewsGrid.Section className={`col-start-1 col-end-13 ${layout.frame} ${styles.hero}`}>
 				<svg aria-hidden="true" focusable="false" className="absolute size-0">
-					<filter id="hero-sticker-outline" colorInterpolationFilters="sRGB">
-						<feMorphology in="SourceAlpha" operator="dilate" radius="5.5" result="expanded" />
-						<feMorphology in="SourceAlpha" operator="dilate" radius="4" result="gap" />
-						<feFlood floodColor="#fffdf5" />
-						<feComposite in2="expanded" operator="in" result="solidOutline" />
-						<feComposite in="solidOutline" in2="gap" operator="out" result="outline" />
-						<feComposite in="SourceGraphic" in2="outline" operator="over" />
-					</filter>
 					<filter id="hero-portrait-outline" colorInterpolationFilters="sRGB">
 						<feMorphology in="SourceAlpha" operator="dilate" radius="5" result="expanded" />
 						<feFlood floodColor="#fffdf5" />
@@ -38,50 +30,43 @@ export default function HeroSectionV1() {
 						<feComposite in="SourceGraphic" in2="roughOutline" operator="over" />
 					</filter>
 				</svg>
-				<div className={styles.leftArtwork} data-hero-preload>
+				<figure className={styles.leftArtwork} data-hero-preload>
 					<Image
-						src="/assets/images/avt/edited/bg-cloudy-hillside-garden-landscape.png"
+						src="/assets/images/hero/02/bg-cloudy-hillside-garden-landscape.png"
 						alt=""
 						fill
-						sizes="(min-width: 1024px) 50vw, 1px"
+						sizes="100vw"
 						className={styles.leftImage}
 					/>
+					<div className={styles.skyTexture} aria-hidden="true">
+						<Image
+							src="/assets/images/textures/sky-with-lot-noise.png"
+							alt=""
+							fill
+							sizes="100vw"
+							className="object-cover"
+						/>
+					</div>
 					<Image
 						src="/assets/images/avt/edited/me_21.png"
 						alt="Portrait of Stephen"
 						width={941}
 						height={1672}
-						sizes="(min-width: 1024px) 50vw, 1px"
+						sizes="100vw"
 						className={`${styles.leftImage} ${styles.leftPortrait}`}
 					/>
-				</div>
-				<div className={styles.polaroid}>
-					<div className={styles.titleReveal}>
-						<h1 className={`font-yeseva ${styles.title}`}>
-							Stephen{' '}
-							<span className="text-brand/25 relative inline-block">
-								Daily
-								<span
-									aria-hidden="true"
-									className="text-brand pointer-events-none absolute inset-0 mix-blend-multiply"
-									style={{ filter: 'url("#preloader-title-ink")' }}
-								>
-									Daily
-								</span>
-							</span>
-						</h1>
-					</div>
-					<div className={styles.viewfinder}>
-						<Image
-							src="/assets/images/avt/edited/me_18.png"
-							alt="Stephen's shadow on the beach"
-							width={1089}
-							height={1445}
-							unoptimized
-							loading="eager"
-							className={styles.portrait}
-						/>
-					</div>
+				</figure>
+				<div className={styles.titleColumn}>
+					<h1 className={`font-heathergreen text-foreground/65 ${styles.artworkLocation}`}>
+						Stephen Daily
+						<span
+							aria-hidden="true"
+							className="text-foreground/90 absolute inset-0 mix-blend-multiply dark:mix-blend-normal"
+							style={{ filter: 'url("#preloader-title-ink")' }}
+						>
+							Stephen Daily
+						</span>
+					</h1>
 				</div>
 			</NewsGrid.Section>
 		</NewsGrid>
