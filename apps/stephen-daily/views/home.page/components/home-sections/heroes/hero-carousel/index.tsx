@@ -10,7 +10,7 @@ import HeroSectionV5 from '../05/hero-section-v5'
 import styles from './hero-carousel.module.css'
 
 const SLIDE_DURATION = 30_000
-const PAUSE_AUTO_ADVANCE = true
+const PAUSE_AUTO_ADVANCE = false
 const slides = [HeroSectionV1, HeroSectionV2, HeroSectionV3, HeroSectionV4, HeroSectionV5]
 
 function HeroCarousel() {
