@@ -85,7 +85,11 @@
 
 @keyframes landscape-enter {
 	from {
+		visibility: hidden;
 		translate: -100% 0;
+	}
+	to {
+		visibility: visible;
 	}
 }
 
