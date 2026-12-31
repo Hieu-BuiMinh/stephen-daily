@@ -39,7 +39,7 @@ const navItems: DailyNavItemData[] = [
 			{ label: 'Retrospective', subtitle: 'Looking back on my journey.', href: '/retrospective' },
 			{ label: 'Year Recap', subtitle: 'Reflections on the past year.', href: '/year-recap' },
 			{ label: 'Album', subtitle: 'An archive of moments worth keeping.' },
-			{ label: 'Short Spark', subtitle: 'Videos worth sharing.' },
+			{ label: 'Short Spark', subtitle: 'Videos worth sharing.', href: '/short-sparks' },
 			{ label: 'Overview', subtitle: 'How this website came to be.' },
 			{ label: 'Front Page', subtitle: 'Return to the latest edition of Stephen Daily.', href: '/' },
 			{ label: 'Topics', subtitle: 'Explore engineering, reading notes, and personal stories.', href: '/topics' },

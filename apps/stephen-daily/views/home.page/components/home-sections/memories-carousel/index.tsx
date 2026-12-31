@@ -15,7 +15,7 @@ export default function MemoriesCarousel() {
 				preview
 				hideGrain
 				sizes="(min-width: 640px) 240px, 176px"
-				className="object-cover grayscale"
+				className="object-cover grayscale hover:grayscale-0"
 			/>
 		</li>
 	))

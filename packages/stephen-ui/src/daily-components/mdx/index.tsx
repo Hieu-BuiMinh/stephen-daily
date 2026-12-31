@@ -15,6 +15,8 @@ import { MdxRoughMark, MdxRoughMarkGroup } from './custom-components/rough'
 import { MdxTable } from './custom-components/table'
 import { MdxVideo } from './custom-components/video'
 
+export { MdxVideo } from './custom-components/video'
+
 type MDXComponents = {
 	[name: string]: JSXElementConstructor<never> | keyof JSX.IntrinsicElements | MDXComponents | undefined
 } & {

@@ -21,7 +21,7 @@ export function MdxImage({
 	...props
 }: MdxImageProps) {
 	return (
-		<figure className={cn('not-prose my-5 flex flex-col items-start gap-2', className)}>
+		<figure className={cn('not-prose my-5 flex min-w-0 max-w-full flex-col items-start gap-2', className)}>
 			<div
 				className="recessed-panel relative max-w-full overflow-hidden rounded-none"
 				style={{ width, aspectRatio: width / height }}

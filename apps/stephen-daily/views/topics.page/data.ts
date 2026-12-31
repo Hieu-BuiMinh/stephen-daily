@@ -72,7 +72,12 @@ export const yearRecapPosts: TopicPost[] = retroPost.flatMap((post) =>
 export function getPublishedPosts(collections: Pick<TopicCollection, 'posts'>[], type?: string): TopicPost[] {
 	return collections
 		.flatMap((collection) => collection.posts)
-		.filter((entry) => entry.post.published && (type === undefined || entry.type === type))
+		.filter(
+			({ post, type: postType }) =>
+				post.published &&
+				(type === undefined || postType === type) &&
+				!post.slug.startsWith('articles/short-writing/64-que-dich/')
+		)
 		.sort(
 			(a, b) =>
 				(b.post.createdAt ?? '').localeCompare(a.post.createdAt ?? '') || a.post.id.localeCompare(b.post.id)
@@ -88,6 +93,7 @@ export function getTopicPost({ collection, type, id }: { collection: string; typ
 export function getPostHref({ collection, type, post }: TopicPost) {
 	if (collection === 'projects') return `/projects/${encodeURIComponent(post.id)}`
 	if (collection === 'year-recap') return `/year-recap/${type}`
+	if (collection === 'document') return `/document/${type}/${encodeURIComponent(post.id)}`
 	return `/topics/${collection}/${type}/${encodeURIComponent(post.id)}`
 }
 

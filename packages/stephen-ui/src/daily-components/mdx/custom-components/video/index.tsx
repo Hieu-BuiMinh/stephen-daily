@@ -28,7 +28,7 @@ export function MdxVideo({
 	previewImageClassName,
 	videoClassName,
 	description,
-	open: initiallyOpen,
+	open,
 	allowSharing,
 	onOpenChangeCallback,
 	className,
@@ -36,16 +36,16 @@ export function MdxVideo({
 	onClick,
 	...videoProps
 }: MdxVideoProps) {
-	const [open, setOpen] = useState(initiallyOpen ?? false)
+	const [isOpen, setIsOpen] = useState(false)
 	const explicitPoster = previewImage || videoPoster
 	const thumbnailUrl = useVideoThumbnail(explicitPoster ? '' : src)
 	const poster = explicitPoster || thumbnailUrl
 
 	return (
 		<DailyModal
-			open={open}
+			open={open ?? isOpen}
 			onOpenChange={(value) => {
-				setOpen(value)
+				if (open === undefined) setIsOpen(value)
 				onOpenChangeCallback?.(value)
 			}}
 		>

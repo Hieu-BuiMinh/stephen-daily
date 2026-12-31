@@ -4,6 +4,10 @@ import { getPublishedPosts, topicCollections } from '@/views/topics.page/data'
 import { PostList } from '@/views/topics.page/components/post-list'
 
 function LatestArticlesSection() {
+	const posts = getPublishedPosts(topicCollections.filter(({ slug }) => slug === 'dev'))
+		.filter(({ type }) => type === 'post' || type === 'short')
+		.slice(0, 4)
+
 	return (
 		<section aria-labelledby="latest-articles-title">
 			<SectionHeaderSecondary
@@ -16,7 +20,7 @@ function LatestArticlesSection() {
 					</Link>
 				}
 			/>
-			<PostList flushBottom posts={getPublishedPosts(topicCollections).slice(0, 4)} />
+			<PostList flushBottom posts={posts} />
 		</section>
 	)
 }

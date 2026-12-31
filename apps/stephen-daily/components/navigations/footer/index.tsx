@@ -8,7 +8,7 @@ const navigation = [
 		title: 'Blog',
 		links: [
 			{ label: 'Dev blog', href: '/blog' },
-			{ label: 'Documentation', href: '/docs' },
+			{ label: 'Documentation', href: '/document' },
 			{ label: 'Guestbook', href: '/guestbook' },
 		],
 	},
@@ -16,6 +16,7 @@ const navigation = [
 		title: 'About',
 		links: [
 			{ label: 'About me', href: '/about' },
+			{ label: 'Overview', href: '/overview' },
 			{ label: 'My journey', href: '/journey' },
 		],
 	},

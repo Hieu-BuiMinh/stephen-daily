@@ -17,7 +17,6 @@ export function PostList({ posts, flushBottom }: { posts: TopicPost[]; flushBott
 						<BlogPostCardV3
 							href={href}
 							imageSrc={post.cover}
-							imageUnoptimized
 							title={post.title}
 							description={post.description}
 							author={post.author}

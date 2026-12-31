@@ -69,34 +69,36 @@ export function BlogPostCardV3({
 						{description}
 					</p>
 				)}
-				{imageSrc && (
-					<div className="relative mt-2 aspect-video w-full max-w-56 overflow-hidden bg-muted">
-						<DailyBaseImage
-							src={imageSrc}
-							alt=""
-							fill
-							hideGrain
-							unoptimized={imageUnoptimized}
-							className="object-cover"
-							sizes="(min-width: 1280px) 16vw, 224px"
-						/>
-					</div>
-				)}
-				<footer className="mt-auto pt-2 text-[0.6875rem] text-muted-foreground">
-					<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-						<span className="inline-flex min-w-0 items-center gap-2 wrap-anywhere">
-							<Image
-								src={author.avatar}
+				<div className="mt-auto flex flex-col">
+					{imageSrc && (
+						<div className="relative mt-2 aspect-video w-full max-w-56 overflow-hidden bg-muted">
+							<DailyBaseImage
+								src={imageSrc}
 								alt=""
-								width={20}
-								height={20}
-								className="size-5 shrink-0 object-cover"
+								fill
+								hideGrain
+								unoptimized={imageUnoptimized}
+								className="object-cover"
+								sizes="auto, 224px"
 							/>
-							{author.name}
-						</span>
-						<span>{readingTime} min read</span>
-					</div>
-				</footer>
+						</div>
+					)}
+					<footer className="pt-2 text-[0.6875rem] text-muted-foreground">
+						<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+							<span className="inline-flex min-w-0 items-center gap-2 wrap-anywhere">
+								<Image
+									src={author.avatar}
+									alt=""
+									width={20}
+									height={20}
+									className="size-5 shrink-0 object-cover"
+								/>
+								{author.name}
+							</span>
+							<span>{readingTime} min read</span>
+						</div>
+					</footer>
+				</div>
 			</div>
 		</article>
 	)
