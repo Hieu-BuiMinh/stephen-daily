@@ -12,6 +12,7 @@ export const memoryPhotos = [
 	},
 	{ src: '/assets/images/memories/01.png', title: 'New Year, 2025' },
 	{ src: '/assets/images/memories/02.png', title: 'New Year, 2025' },
+	{ src: '/assets/images/memories/BaSon-bridge.png', title: '29/12/2026 - just a normal dusk' },
 	{ src: '/assets/articles/retro/2025/2025-gym.png', title: 'At the Gym, 2025' },
 	{ src: '/assets/articles/retro/2025/2025-da-lat-01.png', title: 'Da Lat, 2025' },
 ]
